@@ -1,0 +1,2211 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Химико</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172338;
+      --muted: #64748b;
+      --line: #dce5ef;
+      --paper: #fff;
+      --canvas: #f4f7fb;
+      --blue: #1769d2;
+      --blue-dark: #1056b0;
+      --shadow: 0 12px 35px rgba(28, 54, 91, .08);
+      --header-bg: rgba(255,255,255,.94);
+      --surface-muted: #f5f8fc;
+      --surface-soft: #f4f8fd;
+      --surface-control: #eaf0f7;
+      --surface-control-hover: #dce7f3;
+      --surface-brand: #e5efff;
+      --surface-hero: #e9f2ff;
+      --surface-hero-border: #d5e5fb;
+      --surface-accent: #eaf2ff;
+      --surface-equation: #edf3fa;
+      --surface-flashcard: #eef5ff;
+      --surface-answer-hover: #eff5fc;
+      --surface-correct: #e9f8f0;
+      --surface-wrong: #fff0ef;
+      --text-control: #44546b;
+      --text-mid: #526176;
+      --text-nav: #43536b;
+      --text-button-muted: #244364;
+      --text-example: #334d6c;
+      --input-bg: #fff;
+      --border-control: #cbd6e3;
+      --border-hero: #d5e5fb;
+      --border-flashcard: #b6cbea;
+      --tile-divider: #17233833;
+      --button-primary: #1769d2;
+      --button-primary-hover: #1056b0;
+      --game-particle: #d7e8ff;
+      --game-product: #e2f4e9;
+      --game-vessel: #fff;
+      --game-bubble: #7fc7ef;
+      --game-lattice: #e9e3ff;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e6edf7;
+      --muted: #a8b7cb;
+      --line: #35465d;
+      --paper: #182435;
+      --canvas: #0c1421;
+      --blue: #8bbcff;
+      --blue-dark: #b0d1ff;
+      --shadow: 0 12px 35px rgba(0,0,0,.26);
+      --header-bg: rgba(12,20,33,.96);
+      --surface-muted: #202e40;
+      --surface-soft: #1c2b3d;
+      --surface-control: #25364b;
+      --surface-control-hover: #30465f;
+      --surface-brand: #243753;
+      --surface-hero: #172a42;
+      --surface-hero-border: #314964;
+      --surface-accent: #243753;
+      --surface-equation: #22334a;
+      --surface-flashcard: #182c45;
+      --surface-answer-hover: #26384d;
+      --surface-correct: #173c31;
+      --surface-wrong: #4a282c;
+      --text-control: #bdc9d8;
+      --text-mid: #aab8cb;
+      --text-nav: #b6c4d7;
+      --text-button-muted: #d9e7f7;
+      --text-example: #c2d0e2;
+      --input-bg: #101b2a;
+      --border-control: #43566f;
+      --border-hero: #314964;
+      --border-flashcard: #486387;
+      --tile-divider: #e6edf755;
+      --button-primary: #2a66ae;
+      --button-primary-hover: #3478c8;
+      --game-particle: #263d5a;
+      --game-product: #254537;
+      --game-vessel: #142031;
+      --game-bubble: #55a7d6;
+      --game-lattice: #373552;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button, a, select, input { -webkit-tap-highlight-color: transparent; }
+    a { color: var(--blue); }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+    [tabindex]:focus-visible { outline: 3px solid #f4a62a; outline-offset: 3px; }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 5;
+      background: var(--header-bg); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--surface-brand); color: var(--blue); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a { color: var(--text-nav); text-decoration: none; padding: 8px 11px; border-radius: 9px; font-size: .94rem; }
+    nav a:hover { background: var(--surface-muted); }
+    .theme-toggle {
+      display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line);
+      border-radius: 10px; background: var(--paper); color: var(--ink); cursor: pointer;
+    }
+    .theme-toggle:hover { background: var(--surface-muted); }
+    .theme-toggle span:first-child { font-size: 1.15rem; line-height: 1; }
+    .hero { padding: 50px 0 34px; }
+    .hero-inner { display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 28px; }
+    .eyebrow { color: var(--blue); font-weight: 750; letter-spacing: .07em; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; letter-spacing: -.04em; margin: 12px 0; }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 9px; }
+    h3 { margin: 0 0 8px; line-height: 1.3; }
+    .hero p, .section-lead { color: var(--muted); max-width: 700px; }
+    .hero-card { padding: 23px; border-radius: 20px; background: var(--surface-hero); border: 1px solid var(--border-hero); }
+    .hero-card strong { display: block; font-size: 1.1rem; margin-bottom: 6px; }
+    .hero-card p { margin: 0; }
+    .button {
+      border: 0; border-radius: 10px; padding: 10px 15px; background: var(--button-primary); color: white;
+      font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .button:hover { background: var(--button-primary-hover); }
+    .button.secondary { color: var(--text-button-muted); background: var(--surface-control); }
+    .button.secondary:hover { background: var(--surface-control-hover); }
+    .button.small { padding: 7px 10px; font-size: .9rem; }
+    main section { padding: 34px 0; scroll-margin-top: 82px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 16px; margin-bottom: 13px; }
+    .field { display: grid; gap: 5px; min-width: 160px; }
+    .field.grow { flex: 1; min-width: 220px; }
+    label { color: var(--text-control); font-size: .88rem; font-weight: 650; }
+    input[type="search"], input[type="text"], input[type="time"], select {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border-control); border-radius: 9px; background: var(--input-bg); color: var(--ink);
+    }
+    input::placeholder { color: var(--muted); opacity: .8; }
+    .check { display: flex; align-items: center; gap: 8px; min-height: 40px; color: var(--text-control); }
+    .category-filter { min-width: 220px; }
+    .category-options { display: grid; grid-template-columns: repeat(5, minmax(92px, 1fr)); gap: 7px; max-height: 124px; overflow-y: auto; }
+    .category-radio { display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); color: var(--text-control); font-size: .78rem; cursor: pointer; }
+    .category-radio input { accent-color: var(--blue); }
+    .category-radio:has(input:checked) { border-color: var(--blue); background: var(--surface-brand); color: var(--ink); font-weight: 800; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 4px 14px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; color: var(--text-mid); font-size: .8rem; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; border: 1px solid #0001; }
+    .table-scroll { overflow-x: auto; padding: 12px; }
+    .periodic-grid {
+      position: relative; display: grid; grid-template-columns: repeat(18, 51px); gap: 5px;
+      min-width: 1040px;
+    }
+    .element-cell { position: relative; width: 51px; height: 76px; }
+    .element-cell.peek { z-index: 20; }
+    .element-cell.expanded { z-index: 30; }
+    .element {
+      --category-color: #eaf0f7;
+      position: absolute; inset: 0; width: 100%; min-height: 76px; padding: 5px; text-align: left; cursor: pointer;
+      color: var(--ink); background: var(--category-color); border: 1px solid #00000012; border-radius: 9px;
+      transition: box-shadow .12s, opacity .12s;
+    }
+    .element:hover, .element:focus-visible { box-shadow: 0 5px 13px #12294a26; }
+    .element-cell.dimmed .element { opacity: .16; filter: grayscale(.55); }
+    .element-cell.category-match .element { opacity: 1; filter: none; box-shadow: none; }
+    .element-cell.search-match .element { box-shadow: 0 0 0 3px #f4a62a, 0 7px 18px #12294a30; }
+    .element-cell.dimmed.category-match .element { opacity: .16; filter: grayscale(.55); box-shadow: none; }
+    .element-cell.category-excluded .element, .element-cell.search-excluded .element { pointer-events: none; }
+    .element.peek, .element.expanded {
+      inset: auto; left: 0; top: 0; z-index: 5; padding: 9px; box-shadow: 0 9px 24px #12294a40;
+    }
+    .element.peek { width: 210px; min-height: 145px; height: auto; overflow: visible; }
+    .element.expanded {
+      width: 270px; height: 300px; overflow-y: auto; overscroll-behavior: contain;
+      touch-action: pan-y; padding-bottom: 48px;
+    }
+    .element-cell.opens-left .element.peek, .element-cell.opens-left .element.expanded { left: auto; right: 0; }
+    .element-cell.opens-up .element.peek, .element-cell.opens-up .element.expanded { top: auto; bottom: 0; }
+    .element-cell.filtered-out { display: none; }
+    .element .number { display: block; font-size: .68rem; color: var(--text-mid); }
+    .element .symbol { display: block; font-size: 1.28rem; line-height: 1.15; font-weight: 800; }
+    .element .short-name { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .62rem; }
+    .element .star { position: absolute; right: 4px; top: 2px; color: #a46100; font-size: .75rem; }
+    .element .tile-info { display: none; }
+    .element.peek .tile-info, .element.expanded .tile-info { display: block; }
+    .element.peek .tile-info { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--tile-divider); font-size: .78rem; line-height: 1.35; }
+    .element.peek .short-name { overflow: visible; white-space: normal; text-overflow: clip; }
+    .element.expanded .number { font-size: .8rem; }
+    .element.expanded .symbol { font-size: 1.65rem; }
+    .element.expanded .short-name { font-size: 1rem; white-space: normal; }
+    .element.expanded .tile-info { margin-top: 7px; padding-top: 8px; border-top: 1px solid var(--tile-divider); font-size: .87rem; line-height: 1.45; }
+    .tile-heading, .tile-section, .tile-facts { display: block; }
+    .tile-heading { font-weight: 750; margin-bottom: 6px; }
+    .tile-facts { margin: 7px 0 10px; }
+    .tile-section { margin: 9px 0; }
+    .equation { display: block; margin-top: 5px; padding: 6px 8px; border-radius: 7px; background: var(--surface-equation); font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    .equation-note { display: block; margin-top: 5px; color: var(--muted); font-size: .76rem; }
+    .atom-model { padding-top: 8px; border-top: 1px solid var(--tile-divider); }
+    .atom-model-figure { display: block; width: 170px; height: 150px; margin: 5px auto; }
+    .atom-orbit { fill: none; stroke: var(--line); stroke-width: 1.2; }
+    .atom-electron { fill: var(--blue); }
+    .atom-nucleus { fill: var(--blue); }
+    .atom-cloud { fill: var(--blue); fill-opacity: .07; stroke: var(--blue); stroke-dasharray: 3 3; }
+    .atom-model-facts span { display: block; margin-top: 4px; }
+    .tile-favorite {
+      display: none; position: absolute; z-index: 8; left: 0; top: 262px; width: 270px;
+      min-height: 34px; padding: 6px 9px; border: 1px solid var(--border-control); border-radius: 8px;
+      background: var(--paper); color: var(--text-button-muted); font-weight: 700; cursor: pointer;
+    }
+    .element-cell.expanded .tile-favorite { display: block; }
+    .element-cell.opens-left .tile-favorite { left: auto; right: 0; }
+    .element-cell.opens-up .tile-favorite { top: 38px; }
+    .table-caption { color: var(--muted); font-size: .88rem; margin: 10px 2px 0; }
+    .table-below { display: grid; grid-template-columns: minmax(0, 760px); justify-content: center; margin-top: 15px; }
+    .compare { padding: 19px; }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 12px 0; }
+    .compare-result { padding: 10px; background: var(--surface-muted); border-radius: 10px; min-height: 80px; }
+    .compare-result p { margin: 4px 0; color: var(--muted); font-size: .89rem; }
+    .compare-summary { font-size: .9rem; color: var(--muted); }
+    .content-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .lesson { padding: 19px; }
+    .lesson-number { display: inline-grid; place-items: center; width: 29px; height: 29px; border-radius: 9px; color: var(--blue); background: var(--surface-accent); font-weight: 800; margin-bottom: 10px; }
+    .lesson p { color: var(--muted); margin: 7px 0; }
+    .lesson .example { color: var(--text-example); background: var(--surface-soft); border-radius: 9px; padding: 10px; font-size: .9rem; }
+    .study-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .study-card { padding: 20px; }
+    .quiz-progress { color: var(--muted); font-size: .9rem; margin: 7px 0 12px; }
+    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .answer { border: 1px solid var(--line); border-radius: 9px; background: var(--paper); text-align: left; padding: 10px; cursor: pointer; color: var(--ink); }
+    .answer:hover:not(:disabled) { background: var(--surface-answer-hover); }
+    .answer.correct { border-color: #2a9d68; background: var(--surface-correct); }
+    .answer.wrong { border-color: #d65b5b; background: var(--surface-wrong); }
+    .answer:disabled { cursor: default; color: var(--ink); }
+    .feedback { min-height: 27px; color: var(--text-control); font-weight: 650; margin: 9px 0; }
+    .mix-game { padding: 18px; }
+    .mix-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 12px; }
+    .mix-hint { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .88rem; }
+    .mix-result { margin-top: 16px; padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-soft); }
+    .mix-question { font-size: 1.1rem; font-weight: 750; margin-bottom: 12px; }
+    .mix-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
+    .mix-vessel { position: relative; display: flex; min-height: 142px; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 9px; padding: 30px 12px 12px; overflow: hidden; border: 2px solid var(--line); border-radius: 14px; background: var(--game-vessel); }
+    .mix-vessel-label { position: absolute; top: 6px; left: 10px; color: var(--muted); font-size: .8rem; font-weight: 700; }
+    .mix-product-vessel { min-height: 220px; }
+    .mix-particle, .mix-product { display: inline-flex; min-width: 46px; min-height: 46px; align-items: center; justify-content: center; padding: 7px; border-radius: 50%; background: var(--game-particle); color: var(--ink); font-weight: 750; text-align: center; }
+    .mix-product { min-width: 66px; min-height: 42px; border-radius: 12px; background: var(--game-product); }
+    .product-illustration { flex: 0 0 100%; width: min(150px, 100%); height: 95px; margin-top: 4px; }
+    .mix-arrow { color: var(--blue); font-size: 1.8rem; font-weight: 800; }
+    .mix-formula { margin: 12px 0 5px; font-size: 1.05rem; }
+    .mix-equation { display: inline-block; margin: 5px 0; padding: 7px 10px; border-radius: 8px; background: var(--surface-equation); font: 700 1rem/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    .mix-explanation { margin: 7px 0 0; }
+    .mix-stage.bubbles .mix-product-vessel { border-color: var(--game-bubble); }
+    .mix-stage.bubbles .mix-product.mix-gas { border-radius: 50%; background: var(--game-bubble); }
+    .mix-stage.playing .mix-particle { animation: mix-move 850ms ease-in forwards; }
+    .mix-stage.playing .mix-product, .mix-stage.playing .product-illustration { opacity: 0; animation: product-appear 650ms ease-out 800ms forwards; }
+    .mix-stage.playing .mix-arrow { animation: arrow-pulse 650ms ease-in-out 2 alternate; }
+    .gas-bubble { position: absolute; bottom: 8px; width: 13px; height: 13px; border: 2px solid var(--game-bubble); border-radius: 50%; pointer-events: none; }
+    .gas-bubble.one { left: 18%; animation: bubble-rise 1.8s ease-in-out infinite alternate; }
+    .gas-bubble.two { right: 18%; width: 9px; height: 9px; animation: bubble-rise 1.4s ease-in-out infinite alternate-reverse; }
+    .mix-stage.crystal .mix-product { border-radius: 5px; background: var(--game-lattice); }
+    .mix-stage.glow .mix-product-vessel { box-shadow: inset 0 0 26px #f4bf4b44; }
+    .mix-stage.unchanged .mix-product-vessel { border-style: dashed; }
+    .lab-panel { padding: 18px; }
+    .lab-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 12px; }
+    .lab-safety { margin: 12px 0; color: var(--muted); font-size: .85rem; }
+    .lab-scene {
+      --lab-glass: #b8e3ee;
+      position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(130px, 1fr) auto minmax(130px, 1fr) auto minmax(190px, 1.2fr);
+      align-items: end; justify-items: center; gap: clamp(10px, 2vw, 24px); min-height: 330px; overflow: hidden;
+      padding: 54px 24px 70px; border: 1px solid #8da6b5; border-radius: 16px;
+      background: linear-gradient(180deg, #dceaf0 0%, #eff5f5 67%, #cbd9dc 68%, #b8c8cc 100%);
+    }
+    .lab-scene::before { content: ""; position: absolute; z-index: -1; top: 28px; left: 7%; right: 7%; height: 6px; border-radius: 4px; background: #849ba5; box-shadow: 0 7px 0 #d9e3e5, 0 10px 0 #849ba5; }
+    .lab-scene::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 40px; height: 14px; background: linear-gradient(#82969d, #647b84); box-shadow: 0 11px 0 #526971, 0 18px 22px #24353d44; }
+    .lab-scene-empty { display: grid; place-items: center; min-height: 220px; padding: 20px; color: #435b65; text-align: center; }
+    .lab-vessel { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: min(100%, 150px); height: 174px; padding: 28px 8px 17px; overflow: hidden; border: 3px solid #8daeb9; border-top: 0; border-radius: 8px 8px 28px 28px; background: linear-gradient(90deg, #ffffff6b, #d8f6ff42 18%, #ffffff66 73%, #b8e3ee55); box-shadow: inset 0 -12px 18px #98cbd633, 0 10px 12px #334c5630; color: #263d46; text-align: center; }
+    .lab-vessel::before { content: ""; position: absolute; top: 0; left: -3px; right: -3px; height: 12px; border: 3px solid #8daeb9; border-radius: 50%; background: #e7f8fb; }
+    .lab-vessel-label { position: absolute; top: 17px; color: #47616b; font-size: .74rem; font-weight: 750; }
+    .lab-vessel-formula { position: relative; z-index: 1; margin: auto 0 22px; font-size: 1.15rem; font-weight: 850; }
+    .lab-vessel-name { position: relative; z-index: 1; font-size: .72rem; line-height: 1.2; }
+    .lab-liquid { position: absolute; left: 2px; right: 2px; bottom: 2px; height: 28%; border-radius: 0 0 23px 23px; background: linear-gradient(180deg, #77cce788, #3699c699); transform-origin: bottom; }
+    .lab-vessel.source-b { height: 154px; }
+    .lab-vessel.product-vessel { width: min(100%, 205px); height: 220px; }
+    .lab-vessel.product-vessel .lab-vessel-formula { font-size: 1.05rem; }
+    .lab-vessel.product-vessel .lab-vessel-name { max-width: 165px; }
+    .lab-scene.crystal .lab-liquid, .lab-scene.solid .lab-liquid { background: linear-gradient(180deg, #dec77b99, #a8894bbb); }
+    .lab-scene.bubbles .lab-liquid { background: linear-gradient(180deg, #a7e3ed99, #55b8d0bb); }
+    .lab-scene.unchanged .lab-liquid { background: linear-gradient(180deg, #becddb88, #8297a899); }
+    .lab-sediment { position: absolute; z-index: 1; left: 16%; right: 16%; bottom: 4px; height: 18px; border-radius: 50% 50% 18px 18px; background: #e1c34b; }
+    .lab-scene.solid .lab-sediment { background: #55545a; }
+    .lab-scene.crystal .lab-sediment { background: #58a5c4; }
+    .lab-bubble { position: absolute; z-index: 2; bottom: 26px; width: 10px; height: 10px; border: 2px solid #effcff; border-radius: 50%; animation: lab-bubble-rise 1.7s ease-in infinite; }
+    .lab-bubble.one { left: 32%; }
+    .lab-bubble.two { left: 62%; width: 7px; height: 7px; animation-delay: .6s; }
+    .lab-transfer { color: #3c788d; font-size: 1.8rem; font-weight: 800; }
+    .lab-scene.playing .source-a { animation: lab-source-a 1s ease-in-out both; }
+    .lab-scene.playing .source-b { animation: lab-source-b 1s ease-in-out both; }
+    .lab-scene.playing .lab-liquid { animation: lab-fill 1.4s .35s ease-out both; }
+    .lab-scene.playing .lab-transfer { animation: arrow-pulse .7s ease-in-out 2 alternate; }
+    .lab-result-caption { grid-column: 1 / -1; z-index: 2; justify-self: center; margin: -44px 0 0; color: #314c56; font-weight: 750; text-align: center; }
+    .lab-illustration { display: grid; place-items: center; margin-top: 12px; }
+    .lab-illustration .product-illustration { width: min(220px, 100%); height: auto; }
+    @keyframes lab-source-a { 0%, 100% { transform: translate(0, 0); } 45%, 70% { transform: translate(18px, -20px) rotate(5deg); } }
+    @keyframes lab-source-b { 0%, 100% { transform: translate(0, 0); } 45%, 70% { transform: translate(-18px, -24px) rotate(-5deg); } }
+    @keyframes lab-fill { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+    @keyframes lab-bubble-rise { from { transform: translateY(0); opacity: .9; } to { transform: translateY(-78px); opacity: 0; } }
+    @media (max-width: 760px) { .lab-controls { grid-template-columns: 1fr 1fr; } .lab-controls .button { grid-column: 1 / -1; } .lab-scene { grid-template-columns: 1fr auto 1fr; gap: 12px; padding: 48px 12px 64px; } .lab-vessel.product-vessel { grid-column: 1 / -1; width: 190px; height: 180px; } .lab-transfer:last-of-type { display: none; } .lab-result-caption { margin: -38px 0 0; } }
+    @media (max-width: 480px) { .lab-controls { grid-template-columns: 1fr; } .lab-controls .button { grid-column: auto; } .lab-scene { grid-template-columns: 1fr auto 1fr; gap: 6px; padding: 44px 8px 62px; } .lab-vessel { height: 150px; padding-inline: 5px; } .lab-vessel.source-b { height: 136px; } .lab-transfer { font-size: 1.25rem; } }
+    .chatbot { padding: 18px; }
+    .chatbot-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .chemiko-avatar { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 14px; background: var(--surface-brand); font-size: 1.4rem; }
+    .chatbot-heading h3 { margin: 0; }
+    .chatbot-heading p { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
+    .chat-log { display: grid; gap: 9px; min-height: 150px; max-height: 330px; overflow-y: auto; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-soft); }
+    .chat-message { width: fit-content; max-width: min(760px, 88%); padding: 9px 12px; border-radius: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .chat-message.assistant { border: 1px solid var(--line); background: var(--paper); }
+    .chat-message.user { justify-self: end; background: var(--surface-brand); }
+    .chat-message.typing { color: var(--muted); font-style: italic; }
+    .chat-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin-top: 11px; }
+    .chat-suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chat-suggestion { border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; background: var(--paper); color: var(--ink); cursor: pointer; font-size: .86rem; }
+    .chat-suggestion:hover { background: var(--surface-muted); }
+    .chatbot-note { margin: 10px 0 0; color: var(--muted); font-size: .8rem; }
+    .study-planner { margin-top: 20px; padding: 17px; border: 1px solid var(--line); border-radius: 13px; }
+    .study-planner > p { color: var(--muted); font-size: .88rem; }
+    .schedule-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 10px; }
+    .schedule-list { display: grid; gap: 8px; margin: 12px 0; }
+    .schedule-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); }
+    .schedule-item p { margin: 2px 0 0; color: var(--muted); font-size: .84rem; }
+    .schedule-item .button { flex: 0 0 auto; }
+    .reminder-status { min-height: 1.5em; margin: 10px 0; color: var(--text-control); font-weight: 650; }
+    .study-toast { position: fixed; z-index: 20; left: 50%; bottom: 18px; display: flex; align-items: center; gap: 12px; width: min(560px, calc(100% - 24px)); padding: 13px 15px; transform: translateX(-50%); border: 1px solid var(--line); border-left: 5px solid var(--blue); border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+    .study-toast[hidden] { display: none; }
+    .study-toast span { flex: 1; font-weight: 700; }
+    .study-toast button { border: 0; background: transparent; color: var(--muted); font-size: 1.3rem; cursor: pointer; }
+    @keyframes mix-move { 0% { transform: translate(0,0) scale(1); opacity: 1; } 40% { transform: translate(-9px,-8px) rotate(-8deg) scale(1.05); opacity: .9; } 72% { transform: translate(10px,-16px) rotate(9deg) scale(.75); opacity: .65; } 100% { transform: translate(0,-22px) scale(.25); opacity: .05; } }
+    @keyframes product-appear { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+    @keyframes arrow-pulse { from { transform: scale(.9); opacity: .6; } to { transform: scale(1.2); opacity: 1; } }
+    @keyframes bubble-rise { from { transform: translateY(5px); } to { transform: translateY(-9px); } }
+    @media (prefers-reduced-motion: reduce) { .gas-bubble, .mix-stage.playing *, .lab-scene.playing *, .flashcard.next-card { animation: none !important; opacity: 1 !important; transform: none !important; } .flashcard-inner { transition: none !important; } }
+    .flashcard {
+      width: 100%; height: 170px; display: grid; place-items: center; text-align: center; padding: 20px;
+      border-radius: 13px; background: var(--surface-flashcard); border: 1px dashed var(--border-flashcard); cursor: pointer;
+      perspective: 1000px;
+    }
+    .flashcard-inner { position: relative; display: grid; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 760ms cubic-bezier(.2, .75, .25, 1); }
+    .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face { grid-area: 1 / 1; display: grid; place-content: center; gap: 5px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flashcard-back { transform: rotateY(180deg); }
+    .flashcard.next-card { animation: flashcard-next 500ms cubic-bezier(.22, .61, .36, 1); }
+    .flashcard .big { font-size: 2.3rem; font-weight: 850; color: var(--blue); }
+    @keyframes flashcard-next {
+      0% { opacity: 1; transform: translateX(0) scale(1); }
+      42% { opacity: 0; transform: translateX(32px) scale(.96); }
+      43% { opacity: 0; transform: translateX(32px) scale(.96); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .flashcard-actions { display: flex; gap: 8px; margin-top: 11px; }
+    .source-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .source { padding: 15px; }
+    .source p { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 30px; color: var(--muted); font-size: .9rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .alkali { --category-color: #ffdfd8; }
+    .alkaline { --category-color: #ffe9c2; }
+    .transition { --category-color: #fff3bd; }
+    .post { --category-color: #d9f1d5; }
+    .metalloid { --category-color: #c9efeb; }
+    .nonmetal { --category-color: #d9ebff; }
+    .halogen { --category-color: #e8defc; }
+    .noble { --category-color: #f6dff0; }
+    .lanth { --category-color: #d8e9f6; }
+    .actin { --category-color: #e4e6f4; }
+    html[data-theme="dark"] .alkali { --category-color: #563a3c; }
+    html[data-theme="dark"] .alkaline { --category-color: #51452f; }
+    html[data-theme="dark"] .transition { --category-color: #4d482a; }
+    html[data-theme="dark"] .post { --category-color: #304530; }
+    html[data-theme="dark"] .metalloid { --category-color: #294744; }
+    html[data-theme="dark"] .nonmetal { --category-color: #293f59; }
+    html[data-theme="dark"] .halogen { --category-color: #403650; }
+    html[data-theme="dark"] .noble { --category-color: #4b3045; }
+    html[data-theme="dark"] .lanth { --category-color: #2c4354; }
+    html[data-theme="dark"] .actin { --category-color: #3a3f59; }
+    html[data-theme="dark"] .dot { border-color: #ffffff55; }
+    html[data-theme="dark"] .element { border-color: #ffffff24; }
+    html[data-theme="dark"] .answer.correct { border-color: #55c58b; }
+    html[data-theme="dark"] .answer.wrong { border-color: #f27b7b; }
+    @media (max-width: 760px) {
+      .hero-inner, .table-below, .study-grid { grid-template-columns: 1fr; }
+      .content-grid, .source-list { grid-template-columns: 1fr 1fr; }
+      .nav { align-items: flex-start; padding: 12px 0; flex-direction: column; gap: 7px; }
+      nav { gap: 3px; }
+      nav a { padding: 6px 8px; font-size: .87rem; }
+      .theme-toggle { width: 38px; height: 38px; }
+      .mix-controls { grid-template-columns: 1fr 1fr; }
+      .mix-controls .button { grid-column: 1 / -1; }
+      .schedule-form { grid-template-columns: 1fr 1fr; }
+      .schedule-form .button { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) {
+      .content-grid, .source-list { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .answers { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .mix-controls, .mix-stage { grid-template-columns: 1fr; }
+      .mix-arrow { justify-self: center; transform: rotate(90deg); }
+      .chat-form { grid-template-columns: 1fr; }
+      .chat-form .button { width: 100%; }
+      .schedule-form { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+
+    .auth-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: linear-gradient(135deg, rgba(23,105,210,.96), rgba(15,42,76,.96)); }
+    .auth-overlay.hidden { display: none; }
+    .auth-card { width: min(440px, 100%); background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 24px 70px rgba(0,0,0,.25); padding: 26px; }
+    .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .auth-brand .brand-mark { width: 48px; height: 48px; font-size: 1.35rem; }
+    .auth-card h2 { font-size: 1.65rem; }
+    .auth-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; }
+    .auth-card { position: relative; }
+    .auth-form { display: grid; gap: 12px; }
+    .auth-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .auth-tab { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: var(--surface-control); color: var(--text-control); font-weight: 750; cursor: pointer; }
+    .auth-tab.active { background: var(--button-primary); color: white; border-color: var(--button-primary); }
+    .register-only.hidden, .login-only.hidden { display: none; }
+    .auth-error { min-height: 22px; margin: 0; color: #b42318; font-size: .88rem; }
+    .demo-logins { display: grid; gap: 7px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .demo-logins p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .account-bar { display: flex; align-items: center; gap: 8px; }
+    .role-badge { padding: 5px 9px; border-radius: 999px; background: var(--surface-brand); color: var(--blue); font-size: .78rem; font-weight: 800; }
+    .role-panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .role-list { display: grid; gap: 8px; margin-top: 12px; }
+    .role-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); }
+    .role-row p { margin: 2px 0 0; color: var(--muted); font-size: .84rem; }
+    @media (max-width: 760px) { .role-panel-grid { grid-template-columns: 1fr; } .account-bar { width: 100%; justify-content: space-between; } }
+  </style>
+</head>
+<body>
+  <div class="auth-overlay hidden" id="authOverlay">
+    <article class="auth-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="auth-close" id="authClose" type="button" aria-label="Затвори входа">×</button>
+      <div class="auth-brand"><span class="brand-mark" aria-hidden="true">⚗</span><div><div class="eyebrow">Химико</div><strong>Вход в системата</strong></div></div>
+      <h2 id="loginTitle">Влез или се регистрирай</h2>
+      <div class="auth-switch" aria-label="Режим на вход">
+        <button class="auth-tab active" id="loginTab" type="button">Вход</button>
+        <button class="auth-tab" id="registerTab" type="button">Регистрация</button>
+      </div>
+      <form class="auth-form" id="loginForm">
+        <div class="field"><label for="loginRole">Роля</label><select id="loginRole"><option value="student">Ученик</option><option value="teacher">Учител</option><option value="admin">Администратор</option></select></div>
+        <div class="field register-only hidden"><label for="registerName">Име и фамилия</label><input id="registerName" type="text" autocomplete="name"></div>
+        <div class="field"><label for="loginUser">Потребителско име</label><input id="loginUser" type="text" autocomplete="username" required></div>
+        <div class="field"><label for="loginPassword">Парола</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+        <div class="field register-only hidden"><label for="registerPassword">Повтори паролата</label><input id="registerPassword" type="password" autocomplete="new-password"></div>
+        <p class="auth-error" id="loginError" role="alert"></p>
+        <button class="button" id="authSubmit" type="submit">Влез</button>
+      </form>
+    </article>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">⚗</span> Химико</a>
+      <nav aria-label="Основна навигация">
+        <a href="#table">Таблица</a><a href="#mix-game">Игра</a><a href="#virtual-lab">Виртуална лаборатория</a><a href="#chemiko">Химико</a><a href="#schedule">График</a><a href="#lessons">Уроци</a><a href="#practice">Упражнения</a><a href="#sources">Източници</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Включи тъмен режим" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+        </button>
+        <div class="account-bar"><span class="role-badge" id="roleBadge">Гост</span><button class="button secondary small" id="logoutButton" type="button">Вход</button></div>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Помощник за учене по химия · 9. клас</div>
+          <h1>Откривай света на елементите.</h1>
+          <p>Разгледай периодичната таблица, сравнявай елементи и провери знанията си с кратки упражнения.</p>
+          <a class="button" href="#table">Към периодичната таблица <span aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="hero-card">
+          <strong>Как се използва?</strong>
+          <p>Посочи или фокусирай елемент за кратки данни. Натисни го или го отвори с Enter, за да видиш подробната характеристика. На телефон просто докосни елемента.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap role-panel" id="rolePanel">
+      <div class="panel" style="padding:20px" id="rolePanelContent"></div>
+    </section>
+
+    <section class="wrap" id="table">
+      <div class="section-heading">
+        <div><div class="eyebrow">Изследвай</div><h2>Интерактивна периодична таблица</h2><p class="section-lead">118 елемента, цветове по вид и бързи филтри.</p></div>
+      </div>
+      <div class="panel controls" aria-label="Настройки за периодичната таблица">
+        <div class="field grow"><label for="search">Търси елемент</label><input id="search" type="search" placeholder="Например: кислород, O или 8" autocomplete="off"></div>
+        <fieldset class="field category-filter" id="categoryFilter" style="border:0;padding:0;margin:0">
+          <legend>Вид елемент</legend>
+          <div class="category-options" id="categoryOptions">
+            <label class="category-radio"><input type="radio" name="category" value="" checked>Всички видове</label>
+          </div>
+        </fieldset>
+        <label class="check"><input id="favoritesOnly" type="checkbox"> Само любими <span id="favoriteCount"></span></label>
+        <button class="button secondary small" id="clearFilters" type="button">Изчисти</button>
+      </div>
+      <div class="panel table-scroll">
+        <div class="periodic-grid" id="periodicGrid" aria-label="Периодична таблица на химичните елементи"></div>
+        <p class="table-caption">Лантаноидите и актиноидите са показани в отделните редове под основната таблица. Елементите без потвърдено състояние са отбелязани като неизвестно.</p>
+      </div>
+      <div class="table-below">
+        <article class="panel compare">
+          <h3>Сравни два елемента</h3>
+          <p class="section-lead">Избери два елемента, за да сравниш основните им данни.</p>
+          <div class="field"><label for="compareA">Първи елемент</label><select id="compareA"></select></div>
+          <div class="field" style="margin-top:9px"><label for="compareB">Втори елемент</label><select id="compareB"></select></div>
+          <div class="compare-grid" id="compareGrid" aria-live="polite"></div>
+          <div class="compare-summary" id="compareSummary"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="mix-game">
+      <div class="section-heading">
+        <div><div class="eyebrow">Симулирай</div><h2>Игра: какво ще стане при смесване?</h2><p class="section-lead">Избери две вещества и виж опростен модел на възможната реакция.</p></div>
+      </div>
+      <article class="panel mix-game">
+        <form class="mix-controls" id="mixForm">
+          <div class="field"><label for="reactantA">Първо вещество</label><input id="reactantA" type="text" placeholder="Например: водород или H₂" autocomplete="off" spellcheck="false" aria-describedby="mixHints"></div>
+          <div class="field"><label for="reactantB">Второ вещество</label><input id="reactantB" type="text" placeholder="Например: кислород или O₂" autocomplete="off" spellcheck="false" aria-describedby="mixHints"></div>
+          <button class="button" id="runMix" type="submit">Попитай какво ще стане</button>
+          <p class="mix-hint" id="mixHints">Въведи име или символ на който и да е от 118-те елемента. Симулацията включва 27 често срещани реакции; за останалите разпознати двойки показва, че в този учебен модел частиците остават непроменени.</p>
+        </form>
+        <div class="mix-result" id="mixResult" aria-live="polite" aria-atomic="true">
+          <p>Избери две вещества и натисни бутона, за да видиш резултата.</p>
+        </div>
+        <p class="equation-note">Това е опростен учебен модел, а не инструкция за опит. Не смесвай вещества в реалността; някои реакции са опасни. Реалната реактивност зависи от условията, а липсата на реакция в модела не доказва, че елементите никога не могат да реагират.</p>
+      </article>
+    </section>
+
+    <section class="wrap" id="virtual-lab">
+      <div class="section-heading">
+        <div><div class="eyebrow">Експериментирай виртуално</div><h2>Виртуална лаборатория</h2><p class="section-lead">Избери две вещества и наблюдавай безопасен екранен модел на взаимодействието им.</p></div>
+      </div>
+      <article class="panel lab-panel">
+        <form class="lab-controls" id="labForm">
+          <div class="field"><label for="labReactantA">Първо вещество</label><select id="labReactantA" required></select></div>
+          <div class="field"><label for="labReactantB">Второ вещество</label><select id="labReactantB" required></select></div>
+          <button class="button" type="submit">Смеси във виртуалната лаборатория</button>
+        </form>
+        <p class="lab-safety">Само компютърна симулация: не смесвай реални вещества и не използвай тази визуализация като инструкция за опит.</p>
+        <div id="labResult" aria-live="polite" aria-atomic="true">
+          <div class="lab-scene lab-scene-empty"><p>Избери две вещества и стартирай симулацията.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap" id="chemiko">
+      <div class="section-heading">
+        <div><div class="eyebrow">Попитай</div><h2>Всезнаещият Химико</h2><p class="section-lead">Твоят AI учебен помощник по химия.</p></div>
+      </div>
+      <article class="panel chatbot">
+        <div class="chatbot-heading">
+          <span class="chemiko-avatar" aria-hidden="true">⚗️</span>
+          <div><h3>Всезнаещият Химико</h3><p>Питай за елементи, периодичната таблица и основни понятия.</p></div>
+        </div>
+        <div class="chat-log" id="chemikoMessages" role="log" aria-label="Разговор с Всезнаещия Химико" aria-live="polite">
+          <div class="chat-message assistant">Здравей! Аз съм Химико. Попитай ме за елемент от таблицата или за основно понятие по химия.</div>
+        </div>
+        <form class="chat-form" id="chemikoForm">
+          <label class="sr-only" for="chemikoInput">Напиши въпрос към Химико</label>
+          <input id="chemikoInput" type="text" maxlength="300" placeholder="Например: Разкажи ми за кислорода" autocomplete="off" required>
+          <button class="button" type="submit">Попитай</button>
+        </form>
+        <div class="chat-suggestions" aria-label="Примерни въпроси">
+          <button class="chat-suggestion" type="button">Какво е атом?</button>
+          <button class="chat-suggestion" type="button">Какво означава група?</button>
+          <button class="chat-suggestion" type="button">Разкажи ми за кислорода</button>
+          <button class="chat-suggestion" type="button">Кога да уча?</button>
+        </div>
+        <p class="chatbot-note">Ученическа демо-версия: отговорите се съставят локално от данните в сайта и предварително зададени правила. Не е свързана с външен AI модел и може да греши — проверявай важна информация в източниците.</p>
+      </article>
+    </section>
+
+    <section class="wrap" id="schedule">
+      <div class="section-heading">
+        <div><div class="eyebrow">Планирай</div><h2>Часове по химия и напомняния</h2><p class="section-lead">Добави седмичните си часове и получавай напомняния за преговор.</p></div>
+      </div>
+      <article class="panel study-planner" style="margin-top:0">
+        <form class="schedule-form" id="classScheduleForm">
+          <div class="field">
+            <label for="classDay">Ден</label>
+            <select id="classDay" required>
+              <option value="1">Понеделник</option><option value="2">Вторник</option><option value="3">Сряда</option>
+              <option value="4">Четвъртък</option><option value="5">Петък</option><option value="6">Събота</option><option value="7">Неделя</option>
+            </select>
+          </div>
+          <div class="field"><label for="classTime">Час на урока</label><input id="classTime" type="time" step="60" required></div>
+          <div class="field">
+            <label for="reminderLead">Напомни ми</label>
+            <select id="reminderLead">
+              <option value="1">1 час преди</option><option value="3">3 часа преди</option>
+              <option value="24" selected>1 ден преди</option><option value="48">2 дни преди</option>
+            </select>
+          </div>
+          <button class="button" type="submit">Добави час</button>
+        </form>
+        <div class="schedule-list" id="classScheduleList" aria-live="polite"></div>
+        <p id="nextChemistryClass"></p>
+        <p class="reminder-status" id="studyReminderStatus" aria-live="polite">Графикът се пази в този браузър.</p>
+        <button class="button secondary small" id="enableNotifications" type="button">Разреши системни известия</button>
+        <p class="chatbot-note">Напомнянията работят, докато страницата е отворена. Системните известия зависят от поддръжката и разрешението на браузъра.</p>
+      </article>
+    </section>
+
+    <section class="wrap" id="lessons">
+      <div class="section-heading"><div><div class="eyebrow">Научи</div><h2>Кратки уроци</h2><p class="section-lead">Основни идеи, които помагат да четеш периодичната таблица.</p></div></div>
+      <div class="content-grid">
+        <article class="panel lesson"><span class="lesson-number">1</span><h3>Какво е химичен елемент?</h3><p>Елементът е вид атоми с еднакъв брой протони в ядрото. Този брой се нарича атомен номер.</p><div class="example"><strong>Пример:</strong> всеки атом с 6 протона е атом на въглерод.</div></article>
+        <article class="panel lesson"><span class="lesson-number">2</span><h3>Как се чете клетката?</h3><p>Клетката обикновено показва атомния номер, химичния символ и името на елемента. Относителната атомна маса е свързана със средната маса на атомите му.</p><div class="example"><strong>Запомни:</strong> символът може да е от една или две букви; първата винаги е главна.</div></article>
+        <article class="panel lesson"><span class="lesson-number">3</span><h3>Групи и периоди</h3><p>Вертикалните колони се наричат групи, а хоризонталните редове — периоди. Елементите в една група често имат сходни химични свойства.</p><div class="example"><strong>Пример:</strong> литий, натрий и калий са в първа група.</div></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="practice">
+      <div class="section-heading"><div><div class="eyebrow">Упражнявай се</div><h2>Тест и флашкарти</h2><p class="section-lead">Провери какво помниш и преговаряй със собствено темпо.</p></div></div>
+      <div class="study-grid">
+        <article class="panel study-card">
+          <h3>Бърз тест</h3>
+          <div id="quiz" aria-live="polite"></div>
+        </article>
+        <article class="panel study-card">
+          <h3>Флашкарти</h3>
+          <p class="section-lead">Опитай да познаеш елемента, после обърни картата.</p>
+          <button type="button" class="flashcard" id="flashcard" aria-label="Обърни флашкартата"></button>
+          <div class="flashcard-actions"><button class="button" type="button" id="flipCard">Обърни картата</button><button class="button secondary" type="button" id="nextCard">Следваща карта</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="sources">
+      <div class="section-heading"><div><div class="eyebrow">Провери и научи повече</div><h2>Източници</h2><p class="section-lead">За училищен проект проверявай фактите и посочвай източника на данните.</p></div></div>
+      <div class="source-list">
+        <article class="panel source"><a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer">IUPAC — периодична таблица</a><p>Международен съюз за чиста и приложна химия; официална информация за елементите и имената им.</p></article>
+        <article class="panel source"><a href="https://www.rsc.org/periodic-table" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry — периодична таблица</a><p>Информация за свойства, история и приложения на химичните елементи.</p></article>
+        <article class="panel source"><a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/" target="_blank" rel="noopener noreferrer">PubChem — периодична таблица</a><p>База данни за химични вещества и елементи към Националната медицинска библиотека на САЩ.</p></article>
+      </div>
+      <p class="table-caption">Образователна бележка: стойностите за относителната атомна маса са закръглени. За някои радиоактивни елементи е посочено масово число на характерен изотоп в квадратни скоби. Приложенията и състоянията на най-тежките синтетични елементи могат да са неизвестни или предсказани.</p>
+    </section>
+  </main>
+  <aside class="study-toast" id="studyReminderToast" role="status" aria-live="polite" hidden>
+    <span id="studyReminderToastText"></span>
+    <button id="dismissStudyReminder" type="button" aria-label="Затвори напомнянето">×</button>
+  </aside>
+  <footer><div class="wrap">Ученически проект · Помощник за учене по химия · Любимите елементи и графикът за химия се пазят локално в този браузър.</div></footer>
+
+  <script>
+    "use strict";
+
+    const roleNames = { admin: "Администратор", teacher: "Учител", student: "Ученик" };
+    const demoAccounts = {
+      admin: { username: "admin", password: "admin123", name: "Администратор" },
+      teacher: { username: "teacher", password: "teacher123", name: "Учител Иванова" },
+      student: { username: "student", password: "student123", name: "Ученик Петров" }
+    };
+    const authOverlay = document.getElementById("authOverlay");
+    const loginForm = document.getElementById("loginForm");
+    const loginRole = document.getElementById("loginRole");
+    const loginUser = document.getElementById("loginUser");
+    const loginPassword = document.getElementById("loginPassword");
+    const loginError = document.getElementById("loginError");
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+    const registerName = document.getElementById("registerName");
+    const registerPassword = document.getElementById("registerPassword");
+    const authSubmit = document.getElementById("authSubmit");
+    let authMode = "login";
+    const roleBadge = document.getElementById("roleBadge");
+    const rolePanel = document.getElementById("rolePanel");
+    const rolePanelContent = document.getElementById("rolePanelContent");
+    const logoutButton = document.getElementById("logoutButton");
+    const authClose = document.getElementById("authClose");
+
+    function readUsers() {
+      try { return JSON.parse(localStorage.getItem("chemistry-users") || "[]"); } catch (error) { return []; }
+    }
+    function readAssignments() {
+      try { return JSON.parse(localStorage.getItem("chemistry-assignments") || "[]"); } catch (error) { return []; }
+    }
+    function saveAssignments(assignments) {
+      localStorage.setItem("chemistry-assignments", JSON.stringify(assignments));
+    }
+    function getSession() {
+      try { return JSON.parse(sessionStorage.getItem("chemistry-session") || "null"); } catch (error) { return null; }
+    }
+    function renderRolePanel(session) {
+      if (!session) return;
+      roleBadge.textContent = `${roleNames[session.role]} · ${session.name}`;
+      if (session.role === "student") {
+        const assignments = readAssignments();
+        rolePanelContent.innerHTML = `<div class="eyebrow">Учебна зона</div><h2>Моите задачи</h2><p class="section-lead">Задачи, публикуван от учителя.</p><div class="role-list" id="studentAssignments"></div>`;
+        const list = document.getElementById("studentAssignments");
+        if (!assignments.length) list.innerHTML = `<p>Все още няма публикувана задача.</p>`;
+        else assignments.forEach(item => { const row = document.createElement("div"); row.className = "role-row"; row.innerHTML = `<div><strong>${item.title}</strong><p>${item.description}</p></div><span class="role-badge">до ${item.due || "—"}</span>`; list.append(row); });
+      } else if (session.role === "teacher") {
+        rolePanelContent.innerHTML = `<div class="eyebrow">Панел на учителя</div><h2>Управление на задачи</h2><div class="role-panel-grid"><div class="field"><label for="assignmentTitle">Заглавие</label><input id="assignmentTitle" type="text" required></div><div class="field"><label for="assignmentDue">Срок</label><input id="assignmentDue" type="text" placeholder="Напр. 10.12"></div></div><div class="field" style="margin-top:10px"><label for="assignmentDescription">Описание</label><input id="assignmentDescription" type="text" required></div><button class="button" id="addAssignment" type="button" style="margin-top:12px">Публикувай задача</button><div class="role-list" id="teacherAssignments"></div>`;
+        const renderTeacherAssignments = () => {
+          const list = document.getElementById("teacherAssignments"); const assignments = readAssignments(); list.innerHTML = "";
+          if (!assignments.length) { list.innerHTML = "<p>Няма публикувано задание.</p>"; return; }
+          assignments.forEach((item, index) => { const row = document.createElement("div"); row.className = "role-row"; row.innerHTML = `<div><strong>${item.title}</strong><p>${item.description} · до ${item.due || "—"}</p></div><button class="button secondary small" type="button">Изтрий</button>`; row.querySelector("button").addEventListener("click", () => { const updated = readAssignments(); updated.splice(index, 1); saveAssignments(updated); renderTeacherAssignments(); renderRolePanel(getSession()); }); list.append(row); });
+        };
+        document.getElementById("addAssignment").addEventListener("click", () => {
+          const title = document.getElementById("assignmentTitle").value.trim(); const description = document.getElementById("assignmentDescription").value.trim();
+          if (!title || !description) return;
+          const assignments = readAssignments(); assignments.unshift({ title, description, due: document.getElementById("assignmentDue").value.trim(), teacher: session.name }); saveAssignments(assignments); document.getElementById("assignmentTitle").value = ""; document.getElementById("assignmentDescription").value = ""; document.getElementById("assignmentDue").value = ""; renderTeacherAssignments(); renderRolePanel(session);
+        });
+        renderTeacherAssignments();
+      } else {
+        const users = readUsers(); const extraCount = users.length;
+        rolePanelContent.innerHTML = `<div class="eyebrow">Администрация</div><h2>Управление на потребители</h2><div class="role-panel-grid"><div class="field"><label for="newUserName">Име</label><input id="newUserName" type="text"></div><div class="field"><label for="newUserRole">Роля</label><select id="newUserRole"><option value="student">Ученик</option><option value="teacher">Учител</option><option value="admin">Администратор</option></select></div></div><div class="role-panel-grid" style="margin-top:10px"><div class="field"><label for="newUserLogin">Потребителско име</label><input id="newUserLogin" type="text"></div><div class="field"><label for="newUserPassword">Парола</label><input id="newUserPassword" type="text"></div></div><button class="button" id="addUser" type="button" style="margin-top:12px">Добави потребител</button><p class="section-lead" style="margin-top:12px">Регистрирани допълнителни потребители: ${extraCount}</p><div class="role-list" id="adminUserList"></div>`;
+        const list = document.getElementById("adminUserList");
+        Object.entries(demoAccounts).forEach(([role, account]) => { const row = document.createElement("div"); row.className = "role-row"; row.innerHTML = `<div><strong>${account.name}</strong><p>${account.username}</p></div><span class="role-badge">${roleNames[role]}</span>`; list.append(row); });
+        users.forEach((account, index) => { const row = document.createElement("div"); row.className = "role-row"; row.innerHTML = `<div><strong>${account.name}</strong><p>${account.username}</p></div><button class="button secondary small" type="button">Изтрий</button>`; row.querySelector("button").addEventListener("click", () => { users.splice(index, 1); localStorage.setItem("chemistry-users", JSON.stringify(users)); renderRolePanel(session); }); list.append(row); });
+        document.getElementById("addUser").addEventListener("click", () => { const name = document.getElementById("newUserName").value.trim(); const username = document.getElementById("newUserLogin").value.trim(); const password = document.getElementById("newUserPassword").value.trim(); const role = document.getElementById("newUserRole").value; if (!name || !username || !password) return; users.push({ name, username, password, role }); localStorage.setItem("chemistry-users", JSON.stringify(users)); renderRolePanel(session); });
+      }
+    }
+    function showApp(session) {
+      authOverlay.classList.add("hidden"); rolePanel.hidden = false; logoutButton.textContent = "Изход"; renderRolePanel(session);
+    }
+    function openAuth() {
+      authOverlay.classList.remove("hidden");
+      setAuthMode("login");
+      loginUser.focus();
+    }
+    function requireSession() {
+      const session = getSession();
+      if (session) return session;
+      openAuth();
+      loginError.textContent = "Тази функция изисква регистрация или вход.";
+      return null;
+    }
+    function setAuthMode(mode) {
+      authMode = mode;
+      const registering = mode === "register";
+      loginTab.classList.toggle("active", !registering);
+      registerTab.classList.toggle("active", registering);
+      document.querySelectorAll(".register-only").forEach(field => field.classList.toggle("hidden", !registering));
+      document.querySelectorAll(".login-only").forEach(field => field.classList.toggle("hidden", registering));
+      registerName.required = registering;
+      registerPassword.required = registering;
+      authSubmit.textContent = registering ? "Създай профил" : "Влез";
+      loginPassword.autocomplete = registering ? "new-password" : "current-password";
+      loginError.textContent = "";
+    }
+    loginTab.addEventListener("click", () => setAuthMode("login"));
+    registerTab.addEventListener("click", () => setAuthMode("register"));
+
+    loginForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const role = loginRole.value;
+      const username = loginUser.value.trim();
+      const password = loginPassword.value;
+
+      if (authMode === "register") {
+        const name = registerName.value.trim();
+        if (!name) { loginError.textContent = "Въведи име и фамилия."; return; }
+        if (password.length < 6) { loginError.textContent = "Паролата трябва да съдържа поне 6 символа."; return; }
+        if (password !== registerPassword.value) { loginError.textContent = "Паролите не съвпадат."; return; }
+        const users = readUsers();
+        if (users.some(user => user.username.toLocaleLowerCase() === username.toLocaleLowerCase()) || Object.values(demoAccounts).some(account => account.username.toLocaleLowerCase() === username.toLocaleLowerCase())) {
+          loginError.textContent = "Това потребителско име вече е регистрирано.";
+          return;
+        }
+        if (!username) { loginError.textContent = "Въведи потребителско име."; return; }
+        const newUser = { role, name, username, password };
+        users.push(newUser);
+        localStorage.setItem("chemistry-users", JSON.stringify(users));
+        const session = { role, name, username };
+        sessionStorage.setItem("chemistry-session", JSON.stringify(session));
+        loginError.textContent = "";
+        showApp(session);
+        return;
+      }
+
+      const account = demoAccounts[role];
+      const customAccount = readUsers().find(user => user.username === username && user.password === password && user.role === role);
+      if (customAccount) {
+        const session = { role, name: customAccount.name, username };
+        sessionStorage.setItem("chemistry-session", JSON.stringify(session));
+        loginError.textContent = "";
+        showApp(session);
+      } else if (account && username === account.username && password === account.password) {
+        const session = { role, name: account.name, username };
+        sessionStorage.setItem("chemistry-session", JSON.stringify(session));
+        loginError.textContent = "";
+        showApp(session);
+      } else {
+        loginError.textContent = "Неправилна роля, потребителско име или парола.";
+      }
+    });
+    logoutButton.addEventListener("click", () => {
+      const session = getSession();
+      if (!session) { openAuth(); return; }
+      sessionStorage.removeItem("chemistry-session");
+      rolePanel.hidden = true;
+      roleBadge.textContent = "Гост";
+      logoutButton.textContent = "Вход";
+    });
+    authClose.addEventListener("click", () => authOverlay.classList.add("hidden"));
+    const savedSession = getSession();
+    if (savedSession) showApp(savedSession);
+    else rolePanel.hidden = true;
+
+    const themeIcon = document.getElementById("themeIcon");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    let savedTheme = "";
+    try { savedTheme = localStorage.getItem("chemistry-helper-theme") || ""; }
+    catch (error) { console.warn("Темата не можа да бъде прочетена от браузъра.", error); }
+    const preferredTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    function applyTheme(theme, save) {
+      const isDark = theme === "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+      themeToggle.setAttribute("aria-label", isDark ? "Включи светъл режим" : "Включи тъмен режим");
+      themeIcon.textContent = isDark ? "🌙" : "☀️";
+      themeColor.content = isDark ? "#0c1421" : "#f4f7fb";
+      if (save) {
+        try { localStorage.setItem("chemistry-helper-theme", isDark ? "dark" : "light"); }
+        catch (error) { console.warn("Изборът на цветова тема не можа да бъде запазен.", error); }
+      }
+    }
+    applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme : preferredTheme, false);
+    themeToggle.addEventListener("click", () => {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+    });
+
+    const categoryNames = {
+      alkali: "Алкални метали", alkaline: "Алкалоземни метали", transition: "Преходни метали",
+      post: "Други метали", metalloid: "Металоиди", nonmetal: "Други неметали",
+      halogen: "Халогени", noble: "Благородни газове", lanth: "Лантаноиди", actin: "Актиноиди"
+    };
+    const raw = `
+H|Водород|1|1|1.008|газ|nonmetal
+He|Хелий|18|1|4.0026|газ|noble
+Li|Литий|1|2|6.94|твърдо|alkali
+Be|Берилий|2|2|9.0122|твърдо|alkaline
+B|Бор|13|2|10.81|твърдо|metalloid
+C|Въглерод|14|2|12.011|твърдо|nonmetal
+N|Азот|15|2|14.007|газ|nonmetal
+O|Кислород|16|2|15.999|газ|nonmetal
+F|Флуор|17|2|18.998|газ|halogen
+Ne|Неон|18|2|20.180|газ|noble
+Na|Натрий|1|3|22.990|твърдо|alkali
+Mg|Магнезий|2|3|24.305|твърдо|alkaline
+Al|Алуминий|13|3|26.982|твърдо|post
+Si|Силиций|14|3|28.085|твърдо|metalloid
+P|Фосфор|15|3|30.974|твърдо|nonmetal
+S|Сяра|16|3|32.06|твърдо|nonmetal
+Cl|Хлор|17|3|35.45|газ|halogen
+Ar|Аргон|18|3|39.948|газ|noble
+K|Калий|1|4|39.098|твърдо|alkali
+Ca|Калций|2|4|40.078|твърдо|alkaline
+Sc|Скандий|3|4|44.956|твърдо|transition
+Ti|Титан|4|4|47.867|твърдо|transition
+V|Ванадий|5|4|50.942|твърдо|transition
+Cr|Хром|6|4|51.996|твърдо|transition
+Mn|Манган|7|4|54.938|твърдо|transition
+Fe|Желязо|8|4|55.845|твърдо|transition
+Co|Кобалт|9|4|58.933|твърдо|transition
+Ni|Никел|10|4|58.693|твърдо|transition
+Cu|Мед|11|4|63.546|твърдо|transition
+Zn|Цинк|12|4|65.38|твърдо|transition
+Ga|Галий|13|4|69.723|твърдо|post
+Ge|Германий|14|4|72.630|твърдо|metalloid
+As|Арсен|15|4|74.922|твърдо|metalloid
+Se|Селен|16|4|78.971|твърдо|nonmetal
+Br|Бром|17|4|79.904|течно|halogen
+Kr|Криптон|18|4|83.798|газ|noble
+Rb|Рубидий|1|5|85.468|твърдо|alkali
+Sr|Стронций|2|5|87.62|твърдо|alkaline
+Y|Итрий|3|5|88.906|твърдо|transition
+Zr|Цирконий|4|5|91.224|твърдо|transition
+Nb|Ниобий|5|5|92.906|твърдо|transition
+Mo|Молибден|6|5|95.95|твърдо|transition
+Tc|Технеций|7|5|[98]|твърдо|transition
+Ru|Рутений|8|5|101.07|твърдо|transition
+Rh|Родий|9|5|102.91|твърдо|transition
+Pd|Паладий|10|5|106.42|твърдо|transition
+Ag|Сребро|11|5|107.87|твърдо|transition
+Cd|Кадмий|12|5|112.41|твърдо|transition
+In|Индий|13|5|114.82|твърдо|post
+Sn|Калай|14|5|118.71|твърдо|post
+Sb|Антимон|15|5|121.76|твърдо|metalloid
+Te|Телур|16|5|127.60|твърдо|metalloid
+I|Йод|17|5|126.90|твърдо|halogen
+Xe|Ксенон|18|5|131.29|газ|noble
+Cs|Цезий|1|6|132.91|твърдо|alkali
+Ba|Барий|2|6|137.33|твърдо|alkaline
+La|Лантан|3|6|138.91|твърдо|lanth
+Ce|Церий|3|6|140.12|твърдо|lanth
+Pr|Празеодим|3|6|140.91|твърдо|lanth
+Nd|Неодим|3|6|144.24|твърдо|lanth
+Pm|Прометий|3|6|[145]|твърдо|lanth
+Sm|Самарий|3|6|150.36|твърдо|lanth
+Eu|Европий|3|6|151.96|твърдо|lanth
+Gd|Гадолиний|3|6|157.25|твърдо|lanth
+Tb|Тербий|3|6|158.93|твърдо|lanth
+Dy|Диспрозий|3|6|162.50|твърдо|lanth
+Ho|Холмий|3|6|164.93|твърдо|lanth
+Er|Ербий|3|6|167.26|твърдо|lanth
+Tm|Тулий|3|6|168.93|твърдо|lanth
+Yb|Итербий|3|6|173.05|твърдо|lanth
+Lu|Лутеций|3|6|174.97|твърдо|lanth
+Hf|Хафний|4|6|178.49|твърдо|transition
+Ta|Тантал|5|6|180.95|твърдо|transition
+W|Волфрам|6|6|183.84|твърдо|transition
+Re|Рений|7|6|186.21|твърдо|transition
+Os|Осмий|8|6|190.23|твърдо|transition
+Ir|Иридий|9|6|192.22|твърдо|transition
+Pt|Платина|10|6|195.08|твърдо|transition
+Au|Злато|11|6|196.97|твърдо|transition
+Hg|Живак|12|6|200.59|течно|transition
+Tl|Талий|13|6|204.38|твърдо|post
+Pb|Олово|14|6|207.2|твърдо|post
+Bi|Бисмут|15|6|208.98|твърдо|post
+Po|Полоний|16|6|[209]|твърдо|post
+At|Астат|17|6|[210]|неизвестно|halogen
+Rn|Радон|18|6|[222]|газ|noble
+Fr|Франций|1|7|[223]|неизвестно|alkali
+Ra|Радий|2|7|[226]|твърдо|alkaline
+Ac|Актиний|3|7|[227]|твърдо|actin
+Th|Торий|3|7|232.04|твърдо|actin
+Pa|Протактиний|3|7|231.04|твърдо|actin
+U|Уран|3|7|238.03|твърдо|actin
+Np|Нептуний|3|7|[237]|твърдо|actin
+Pu|Плутоний|3|7|[244]|твърдо|actin
+Am|Америций|3|7|[243]|твърдо|actin
+Cm|Кюрий|3|7|[247]|твърдо|actin
+Bk|Берклий|3|7|[247]|твърдо|actin
+Cf|Калифорний|3|7|[251]|твърдо|actin
+Es|Айнщайний|3|7|[252]|твърдо|actin
+Fm|Фермий|3|7|[257]|твърдо|actin
+Md|Менделевий|3|7|[258]|твърдо|actin
+No|Нобелий|3|7|[259]|твърдо|actin
+Lr|Лоуренсий|3|7|[266]|неизвестно|actin
+Rf|Ръдърфордий|4|7|[267]|неизвестно|transition
+Db|Дубний|5|7|[268]|неизвестно|transition
+Sg|Сиборгий|6|7|[269]|неизвестно|transition
+Bh|Борий|7|7|[270]|неизвестно|transition
+Hs|Хасий|8|7|[277]|неизвестно|transition
+Mt|Майтнерий|9|7|[278]|неизвестно|transition
+Ds|Дармщадтий|10|7|[281]|неизвестно|transition
+Rg|Рьонтгений|11|7|[282]|неизвестно|transition
+Cn|Коперниций|12|7|[285]|неизвестно|transition
+Nh|Нихоний|13|7|[286]|неизвестно|post
+Fl|Флеровий|14|7|[289]|неизвестно|post
+Mc|Московий|15|7|[290]|неизвестно|post
+Lv|Ливерморий|16|7|[293]|неизвестно|post
+Ts|Тенесин|17|7|[294]|неизвестно|halogen
+Og|Оганесон|18|7|[294]|неизвестно|noble`;
+    const elements = raw.trim().split("\n").map((line, index) => {
+      const [symbol, name, group, period, mass, phase, category] = line.split("|");
+      const atomicNumber = index + 1;
+      const row = period === "6" && atomicNumber >= 58 && atomicNumber <= 71 ? 9
+        : period === "7" && atomicNumber >= 90 && atomicNumber <= 103 ? 10 : Number(period);
+      let column = Number(group);
+      if (row === 9) column = atomicNumber - 54;
+      if (row === 10) column = atomicNumber - 86;
+      return { atomicNumber, symbol, name, group: Number(group), period: Number(period), mass, phase, category, row, column };
+    });
+    const bySymbol = new Map(elements.map(element => [element.symbol, element]));
+    const details = {
+      H: ["Най-лекият химичен елемент и най-разпространеният елемент във Вселената.", "Използва се в химичната промишленост и се изследва като енергиен носител."],
+      He: ["Много слабо реактивен благороден газ.", "Използва се в криогениката и за пълнене на някои балони."],
+      C: ["Основен елемент в органичните съединения и в живите организми.", "Графитът се използва в моливи; диамантът е много твърда форма на въглерода."],
+      N: ["Съставлява около 78% от земната атмосфера.", "Използва се за производство на амоняк и торове."],
+      O: ["Необходим е за дишането на много организми и участва в горенето.", "Използва се в медицината и металургията."],
+      Na: ["Мек, силно реактивен алкален метал; в природата се среща в съединения.", "Натриевите съединения се използват например в готварската сол."],
+      Mg: ["Лек метал, който гори с ярка бяла светлина.", "Използва се в леки сплави и фойерверки."],
+      Al: ["Лек метал, устойчив на корозия заради тънък защитен слой.", "Използва се в опаковки, превозни средства и строителството."],
+      Si: ["Важен полупроводников елемент и съставка на много минерали.", "Използва се в електронни чипове и слънчеви клетки."],
+      P: ["Съществен елемент за живите организми; участва в ДНК и костите.", "Фосфатни съединения се използват в торове."],
+      S: ["Жълт неметал, който се среща и в природата, и в съединения.", "Използва се за производство на сярна киселина."],
+      Cl: ["Реактивен халоген; в природата често се среща като хлорид.", "Хлорни съединения се използват за дезинфекция на вода."],
+      K: ["Реактивен алкален метал; калиевите йони са важни за клетките.", "Калиеви съединения се използват в торове."],
+      Ca: ["Важен елемент за костите и зъбите; среща се в варовика.", "Съединенията му се използват в строителни материали."],
+      Fe: ["Магнитен преходен метал и важна съставка на стоманата.", "Използва се широко в строителството и машиностроенето."],
+      Cu: ["Добър проводник на електричество и топлина.", "Използва се в електрически кабели и сплави."],
+      Zn: ["Метал, който помага за предпазване на желязото от корозия.", "Използва се за поцинковане и в някои батерии."],
+      Ag: ["Метал с най-висока електропроводимост сред елементите.", "Използва се в бижута, електроника и специални покрития."],
+      Sn: ["Сравнително мек метал, използван в сплави.", "Използва се в спойки и за покритие на стоманени опаковки."],
+      I: ["Халоген, който е необходим на организма в малки количества.", "Йодни съединения се използват в медицината и в някои антисептици."],
+      Au: ["Благороден метал, който трудно реагира с околната среда.", "Използва се в бижутерията и електронни контакти."],
+      Hg: ["Метал, който е течен при стайна температура; парите му са токсични.", "Употребата му е ограничена поради опасност за здравето и околната среда."],
+      U: ["Тежък радиоактивен елемент, срещащ се в земната кора.", "Използва се в ядрени технологии при специален контрол."]
+    };
+    const categoryInfo = {
+      alkali: "Много реактивни метали; алкалните метали обикновено образуват йони с заряд +1. Не докосвай лабораторни проби без учител.",
+      alkaline: "Реактивни метали от втора група; често образуват йони с заряд +2.",
+      transition: "Преходни метали; много от тях са добри проводници и могат да образуват съединения с различни цветове.",
+      post: "Метални елементи от p-блока; свойствата им се различават значително един от друг.",
+      metalloid: "Металоиди; имат някои свойства на металите и някои на неметалите.",
+      nonmetal: "Неметали; много от тях са важни за въздуха, водата и живите организми.",
+      halogen: "Реактивни неметали от 17-а група; често образуват соли с металите.",
+      noble: "Благородни газове; обикновено реагират трудно с други елементи.",
+      lanth: "Лантаноиди — метални елементи с близки свойства, използвани в различни съвременни материали.",
+      actin: "Актиноиди — радиоактивни метали; много от тях са изкуствено получени."
+    };
+    const examples = {
+      alkali: "Пример: натриевите съединения се срещат в готварската сол.",
+      alkaline: "Пример: калциевите съединения се срещат във варовика и костите.",
+      transition: "Пример: желязото е важна суровина за стоманата.",
+      post: "Пример: алуминият се използва в леки конструкции.",
+      metalloid: "Пример: силицият е важен за електронните компоненти.",
+      nonmetal: "Пример: кислородът е необходим за дишането на много организми.",
+      halogen: "Пример: йодът е необходим на организма в малки количества.",
+      noble: "Пример: неонът може да се използва в светещи реклами.",
+      lanth: "Пример: някои лантаноиди се използват в силни магнити.",
+      actin: "Пример: уранът се използва в ядрени технологии при строг контрол."
+    };
+    const reactionExamples = {
+      H: { compound: "Вода (H₂O)", equation: "2H₂ + O₂ → 2H₂O", note: "Сместа от водород и кислород може да реагира взривно." },
+      He: { compound: "При обичайни условия няма типични устойчиви съединения.", equation: "Няма типично уравнение" },
+      Li: { compound: "Литиев хидроксид (LiOH)", equation: "2Li + 2H₂O → 2LiOH + H₂", note: "Литият реагира с вода; само учебен пример." },
+      Be: { compound: "Берилиев оксид (BeO)", equation: "2Be + O₂ → 2BeO", note: "Берилият и съединенията му са токсични; само учебен пример." },
+      B: { compound: "Борен оксид (B₂O₃)", equation: "4B + 3O₂ → 2B₂O₃" },
+      C: { compound: "Въглероден диоксид (CO₂)", equation: "C + O₂ → CO₂" },
+      N: { compound: "Амоняк (NH₃)", equation: "N₂ + 3H₂ ⇌ 2NH₃", note: "Промишлен процес при специални условия и катализатор." },
+      O: { compound: "Вода (H₂O)", equation: "2H₂ + O₂ → 2H₂O", note: "Сместа от водород и кислород може да реагира взривно." },
+      F: { compound: "Натриев флуорид (NaF)", equation: "2Na + F₂ → 2NaF", note: "Флуорът и реакцията му с натрий са изключително опасни." },
+      Ne: { compound: "При обичайни условия няма типични устойчиви съединения.", equation: "Няма типично уравнение" },
+      Na: { compound: "Натриев хлорид (NaCl)", equation: "2Na + Cl₂ → 2NaCl", note: "Реакцията е бурна; само учебен пример." },
+      Mg: { compound: "Магнезиев оксид (MgO)", equation: "2Mg + O₂ → 2MgO" },
+      Al: { compound: "Алуминиев оксид (Al₂O₃)", equation: "4Al + 3O₂ → 2Al₂O₃" },
+      Si: { compound: "Силициев диоксид (SiO₂)", equation: "Si + O₂ → SiO₂" },
+      P: { compound: "Фосфорен(V) оксид (P₄O₁₀)", equation: "P₄ + 5O₂ → P₄O₁₀", note: "Фосфорът се запалва лесно; само учебен пример." },
+      S: { compound: "Серен диоксид (SO₂)", equation: "S + O₂ → SO₂", note: "Серният диоксид е вреден газ." },
+      Cl: { compound: "Натриев хлорид (NaCl)", equation: "2Na + Cl₂ → 2NaCl", note: "Хлорът е токсичен газ; само учебен пример." },
+      Ar: { compound: "При обичайни условия няма типични устойчиви съединения.", equation: "Няма типично уравнение" },
+      K: { compound: "Калиев хлорид (KCl)", equation: "2K + Cl₂ → 2KCl", note: "Калият реагира бурно; само учебен пример." },
+      Ca: { compound: "Калциев хидроксид (Ca(OH)₂)", equation: "Ca + 2H₂O → Ca(OH)₂ + H₂" },
+      Sc: { compound: "Скандиев оксид (Sc₂O₃)", equation: "4Sc + 3O₂ → 2Sc₂O₃" },
+      Ti: { compound: "Титанов диоксид (TiO₂)", equation: "Ti + O₂ → TiO₂" },
+      V: { compound: "Ванадиев(V) оксид (V₂O₅)", equation: "4V + 5O₂ → 2V₂O₅" },
+      Cr: { compound: "Хромов(III) оксид (Cr₂O₃)", equation: "4Cr + 3O₂ → 2Cr₂O₃" },
+      Mn: { compound: "Манганов оксид (Mn₃O₄)", equation: "3Mn + 2O₂ → Mn₃O₄" },
+      Fe: { compound: "Железен(II) сулфид (FeS)", equation: "Fe + S → FeS" },
+      Co: { compound: "Кобалтов(II) хлорид (CoCl₂)", equation: "Co + 2HCl → CoCl₂ + H₂" },
+      Ni: { compound: "Никелов(II) хлорид (NiCl₂)", equation: "Ni + 2HCl → NiCl₂ + H₂" },
+      Cu: { compound: "Меден(II) оксид (CuO)", equation: "2Cu + O₂ → 2CuO" },
+      Zn: { compound: "Цинков хлорид (ZnCl₂)", equation: "Zn + 2HCl → ZnCl₂ + H₂" },
+      Ga: { compound: "Галиев оксид (Ga₂O₃)", equation: "4Ga + 3O₂ → 2Ga₂O₃" },
+      Ge: { compound: "Германиев диоксид (GeO₂)", equation: "Ge + O₂ → GeO₂" },
+      As: { compound: "Арсенов(III) оксид (As₂O₃)", equation: "4As + 3O₂ → 2As₂O₃", note: "Съединенията на арсена са силно токсични." },
+      Se: { compound: "Селенов диоксид (SeO₂)", equation: "Se + O₂ → SeO₂", note: "Селеновите съединения могат да бъдат токсични." },
+      Br: { compound: "Калиев бромид (KBr)", equation: "Br₂ + 2KI → 2KBr + I₂", note: "Бромът е опасно реактивно вещество." },
+      Kr: { compound: "Криптонов дифлуорид (KrF₂)", equation: "Kr + F₂ → KrF₂", note: "Получава се само при специални условия." },
+      Sr: { compound: "Стронциев хлорид (SrCl₂)", equation: "Sr + Cl₂ → SrCl₂" },
+      Ag: { compound: "Сребърен хлорид (AgCl)", equation: "AgNO₃ + NaCl → AgCl↓ + NaNO₃" },
+      Sn: { compound: "Калаен(IV) оксид (SnO₂)", equation: "Sn + O₂ → SnO₂" },
+      I: { compound: "Натриев йодид (NaI)", equation: "2Na + I₂ → 2NaI" },
+      Xe: { compound: "Ксенонов дифлуорид (XeF₂)", equation: "Xe + F₂ → XeF₂", note: "Получава се само при специални условия." },
+      Ba: { compound: "Бариев хлорид (BaCl₂)", equation: "Ba + Cl₂ → BaCl₂" },
+      Pb: { compound: "Оловен(II) оксид (PbO)", equation: "2Pb + O₂ → 2PbO", note: "Оловото и съединенията му са токсични." },
+      Bi: { compound: "Бисмутов(III) оксид (Bi₂O₃)", equation: "4Bi + 3O₂ → 2Bi₂O₃" },
+      Ce: { compound: "Цериев(IV) оксид (CeO₂)", equation: "Ce + O₂ → CeO₂" },
+      U: { compound: "Уранов оксид (U₃O₈)", equation: "3U + 4O₂ → U₃O₈", note: "Уранът е радиоактивен; само учебен пример, не за опит." }
+    };
+    const favoriteKey = "chemistry-helper-favorites";
+    let favorites = new Set();
+    try {
+      const stored = JSON.parse(localStorage.getItem(favoriteKey) || "[]");
+      if (Array.isArray(stored)) favorites = new Set(stored.filter(symbol => bySymbol.has(symbol)));
+    } catch (error) {
+      console.warn("Любимите елементи не можаха да бъдат прочетени от браузъра.", error);
+    }
+    const grid = document.getElementById("periodicGrid");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const categoryOptions = document.getElementById("categoryOptions");
+    const search = document.getElementById("search");
+    const favoriteCount = document.getElementById("favoriteCount");
+    const favoriteCheckbox = document.getElementById("favoritesOnly");
+    let expandedSymbol = "";
+    let previewSymbol = "";
+    const categories = [...new Set(elements.map(element => element.category))];
+
+    categories.forEach(key => {
+      const label = document.createElement("label");
+      label.className = "category-radio";
+      label.innerHTML = `<input type="radio" name="category" value="${key}"><span class="dot ${key}" aria-hidden="true"></span>${categoryNames[key]}`;
+      categoryOptions.append(label);
+    });
+    elements.forEach(element => {
+      const cell = document.createElement("div");
+      cell.className = "element-cell";
+      cell.style.gridColumn = element.column;
+      cell.style.gridRow = element.row;
+      if (element.column > 13) cell.classList.add("opens-left");
+      if (element.row >= 6) cell.classList.add("opens-up");
+
+      const button = document.createElement("button");
+      button.type = "button"; button.className = `element ${element.category}`;
+      button.dataset.symbol = element.symbol;
+      button.setAttribute("aria-label", `${element.name}, ${element.symbol}, атомен номер ${element.atomicNumber}. Натисни за подробности.`);
+      button.setAttribute("aria-expanded", "false");
+      button.innerHTML = `<span class="number">${element.atomicNumber}</span><span class="symbol">${element.symbol}</span><span class="short-name">${element.name}</span><span class="star" aria-hidden="true"></span><span class="tile-info"></span>`;
+
+      const favoriteButton = document.createElement("button");
+      favoriteButton.type = "button";
+      favoriteButton.className = "tile-favorite";
+      favoriteButton.addEventListener("click", event => {
+        event.stopPropagation();
+        toggleFavorite(element);
+      });
+
+      button.addEventListener("mouseenter", () => showBrief(element, cell, button));
+      button.addEventListener("focus", () => showBrief(element, cell, button));
+      button.addEventListener("mouseleave", () => hideBrief(cell, button));
+      button.addEventListener("blur", () => hideBrief(cell, button));
+      button.addEventListener("click", () => toggleElement(element, cell, button));
+
+      cell.append(button, favoriteButton);
+      grid.append(cell);
+    });
+    function massText(element) {
+      return element.mass.startsWith("[") ? `${element.mass} u (масово число на изотоп)` : `${element.mass} u (приблизително)`;
+    }
+    function groupText(element) {
+      return element.category === "lanth" || element.category === "actin" ? "f-блок" : element.group;
+    }
+    const electronShellsFirst20 = [
+      [1], [2], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8],
+      [2, 8, 1], [2, 8, 2], [2, 8, 3], [2, 8, 4], [2, 8, 5], [2, 8, 6], [2, 8, 7], [2, 8, 8],
+      [2, 8, 8, 1], [2, 8, 8, 2]
+    ];
+    function atomModelMarkup(element) {
+      const shells = electronShellsFirst20[element.atomicNumber - 1];
+      const approximateMassNumber = Number(element.mass.replace(/[^\d.]/g, ""));
+      const neutrons = Math.max(0, Math.round(approximateMassNumber) - element.atomicNumber);
+      const cloudElectrons = shells ? "" : Array.from({ length: element.atomicNumber }, (_, index) => {
+        const angle = index * Math.PI * (3 - Math.sqrt(5));
+        const distance = 16 + Math.sqrt((index + 0.5) / element.atomicNumber) * 43;
+        const x = 80 + distance * Math.cos(angle);
+        const y = 73 + distance * Math.sin(angle);
+        return `<circle class="atom-electron" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.5"/>`;
+      }).join("");
+      const orbitMarkup = shells
+        ? shells.map((count, shellIndex) => {
+          const radius = 18 + shellIndex * 12;
+          const electrons = Array.from({ length: count }, (_, index) => {
+            const angle = -Math.PI / 2 + index * 2 * Math.PI / count;
+            const x = 80 + radius * Math.cos(angle);
+            const y = 73 + radius * Math.sin(angle);
+            return `<circle class="atom-electron" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.8"/>`;
+          }).join("");
+          return `<circle class="atom-orbit" cx="80" cy="73" r="${radius}"/>${electrons}`;
+        }).join("")
+        : `<ellipse class="atom-cloud" cx="80" cy="73" rx="55" ry="36"/><ellipse class="atom-cloud" cx="80" cy="73" rx="55" ry="36" transform="rotate(60 80 73)"/><ellipse class="atom-cloud" cx="80" cy="73" rx="55" ry="36" transform="rotate(-60 80 73)"/>${cloudElectrons}`;
+      const shellNote = shells
+        ? `Електрони по слоеве (от вътрешния навън): ${shells.join(", ")}. Сините точки са електрони.`
+        : `Сините точки показват ${element.atomicNumber} електрона в електронния облак; точните конфигурации на по-тежките елементи не са разгънати в тази учебна схема.`;
+      const svgLabel = shells
+        ? `Схема на атом ${element.name}: ${element.atomicNumber} електрона в ${shells.length} слоя.`
+        : `Схематичен атом ${element.name} с ядро и ${element.atomicNumber} електрона в електронен облак.`;
+      return `<span class="tile-section atom-model">
+        <strong>Атомен модел (схематичен)</strong>
+        <svg class="atom-model-figure" viewBox="0 0 160 150" role="img" aria-label="${svgLabel}">
+          ${orbitMarkup}
+          <circle class="atom-nucleus" cx="80" cy="73" r="12"/>
+          <text x="80" y="76" text-anchor="middle" fill="white" font-size="8" font-weight="700">+${element.atomicNumber}</text>
+        </svg>
+        <span class="atom-model-facts">
+          <span>Ядро: ${element.atomicNumber} протона и приблизително ${neutrons} неутрона.</span>
+          <span>Неутрален атом: ${element.atomicNumber} електрона (сините точки).</span>
+          <span>${shellNote}</span>
+        </span>
+        <span class="equation-note">Неутроните са приблизителни; броят им зависи от изотопа. Схемата не е в мащаб.</span>
+      </span>`;
+    }
+    function briefMarkup(element) {
+      const characteristic = details[element.symbol]?.[0] || categoryInfo[element.category];
+      return `<span><strong>Кратка характеристика</strong><br>${characteristic}</span>`;
+    }
+    function expandedMarkup(element) {
+      const saved = details[element.symbol];
+      const extra = saved ? saved[1] : examples[element.category];
+      const reaction = reactionExamples[element.symbol];
+      const reactionMarkup = reaction
+        ? `<span class="tile-section"><strong>Съединение и уравнение:</strong> ${reaction.compound}<code class="equation">${reaction.equation}</code><span class="equation-note">${reaction.note || "Учебен пример; не провеждай реакцията самостоятелно."}</span></span>`
+        : `<span class="tile-section"><strong>Съединения и уравнения:</strong> За този елемент няма добавен проверен пример в тази версия. Провери конкретната реакция в учебник или надежден източник.</span>`;
+      return `<span class="tile-heading">${categoryNames[element.category]}</span>
+        <span class="tile-facts">
+          Атомен номер: ${element.atomicNumber}<br>
+          Относителна атомна маса: ${massText(element)}<br>
+          Група / блок: ${groupText(element)}<br>
+          Период: ${element.period}<br>
+          Състояние при стайна температура: ${element.phase}
+        </span>
+        <span class="tile-section"><strong>Характеристика:</strong> ${saved ? saved[0] : categoryInfo[element.category]}</span>
+        <span class="tile-section"><strong>Пример / употреба:</strong> ${extra}</span>
+        ${reactionMarkup}
+        ${atomModelMarkup(element)}`;
+    }
+    function elementIsExcludedByCategory(element) {
+      const category = categoryFilter.querySelector('input[name="category"]:checked')?.value || "";
+      return !!category && element.category !== category;
+    }
+    function elementIsExcludedBySearch(element) {
+      const term = search.value.trim().toLocaleLowerCase("bg");
+      if (!term) return false;
+      return !element.name.toLocaleLowerCase("bg").includes(term)
+        && element.symbol.toLocaleLowerCase("bg") !== term
+        && String(element.atomicNumber) !== term;
+    }
+    function showBrief(element, cell, button) {
+      if (expandedSymbol || elementIsExcludedByCategory(element) || elementIsExcludedBySearch(element)) return;
+      if (previewSymbol && previewSymbol !== element.symbol) {
+        const previousCell = grid.querySelector(".element-cell.peek");
+        const previousButton = previousCell?.querySelector(".element");
+        if (previousCell && previousButton) hideBrief(previousCell, previousButton);
+      }
+      previewSymbol = element.symbol;
+      cell.classList.add("peek");
+      button.classList.add("peek");
+      button.querySelector(".tile-info").innerHTML = briefMarkup(element);
+      button.setAttribute("aria-label", `${element.name}, ${element.symbol}. ${details[element.symbol]?.[0] || categoryInfo[element.category]} Натисни за подробности.`);
+    }
+    function hideBrief(cell, button) {
+      if (cell.classList.contains("expanded")) return;
+      cell.classList.remove("peek");
+      button.classList.remove("peek");
+      button.querySelector(".tile-info").textContent = "";
+      button.setAttribute("aria-label", `${bySymbol.get(button.dataset.symbol).name}, ${button.dataset.symbol}, атомен номер ${bySymbol.get(button.dataset.symbol).atomicNumber}. Натисни за подробности.`);
+      if (previewSymbol === button.dataset.symbol) previewSymbol = "";
+    }
+    grid.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" || !previewSymbol || expandedSymbol) return;
+      const previewButton = grid.querySelector(`.element[data-symbol="${previewSymbol}"]`);
+      const previewCell = previewButton?.closest(".element-cell");
+      if (!previewButton || !previewCell) return;
+      const bounds = previewCell.getBoundingClientRect();
+      const pointerInsideTile = event.clientX >= bounds.left && event.clientX <= bounds.right
+        && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+      if (!pointerInsideTile) hideBrief(previewCell, previewButton);
+    });
+    function closeExpanded() {
+      if (!expandedSymbol) return;
+      const cell = grid.querySelector(".element-cell.expanded");
+      const button = cell?.querySelector(".element");
+      const element = bySymbol.get(expandedSymbol);
+      cell?.classList.remove("expanded", "peek");
+      button?.classList.remove("expanded", "peek");
+      if (button) {
+        button.querySelector(".tile-info").textContent = "";
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-label", `${element.name}, ${element.symbol}, атомен номер ${element.atomicNumber}. Натисни за подробности.`);
+      }
+      expandedSymbol = "";
+      previewSymbol = "";
+    }
+    function toggleElement(element, cell, button) {
+      if (elementIsExcludedByCategory(element) || elementIsExcludedBySearch(element)) return;
+      if (expandedSymbol === element.symbol) {
+        closeExpanded();
+        return;
+      }
+      closeExpanded();
+      const previousCell = grid.querySelector(".element-cell.peek");
+      const previousButton = previousCell?.querySelector(".element");
+      if (previousCell && previousButton) hideBrief(previousCell, previousButton);
+      expandedSymbol = element.symbol;
+      cell.classList.add("expanded");
+      button.classList.remove("peek");
+      button.classList.add("expanded");
+      button.querySelector(".tile-info").innerHTML = expandedMarkup(element);
+      button.setAttribute("aria-expanded", "true");
+      button.removeAttribute("aria-label");
+      updateFavoriteUI();
+    }
+    function updateFavoriteUI() {
+      document.querySelectorAll(".element-cell").forEach(cell => {
+        const button = cell.querySelector(".element");
+        const favoriteButton = cell.querySelector(".tile-favorite");
+        const element = bySymbol.get(button.dataset.symbol);
+        button.querySelector(".star").textContent = favorites.has(element.symbol) ? "★" : "";
+        favoriteButton.textContent = favorites.has(element.symbol) ? "★ Премахни от любими" : "☆ Добави в любими";
+        favoriteButton.setAttribute("aria-label", favoriteButton.textContent + ": " + element.name);
+        favoriteButton.setAttribute("aria-pressed", favorites.has(element.symbol) ? "true" : "false");
+      });
+      favoriteCount.textContent = favorites.size ? `(${favorites.size})` : "";
+    }
+    function toggleFavorite(element) {
+      if (favorites.has(element.symbol)) favorites.delete(element.symbol); else favorites.add(element.symbol);
+      try { localStorage.setItem(favoriteKey, JSON.stringify([...favorites])); }
+      catch (error) { console.error("Любимият елемент не можа да бъде запазен.", error); }
+      updateFavoriteUI(); applyFilters();
+    }
+    function applyFilters() {
+      const term = search.value.trim().toLocaleLowerCase("bg");
+      const category = categoryFilter.querySelector('input[name="category"]:checked')?.value || "";
+      grid.querySelectorAll(".element-cell").forEach(cell => {
+        const button = cell.querySelector(".element");
+        const element = bySymbol.get(button.dataset.symbol);
+        const matchesTerm = !term || element.name.toLocaleLowerCase("bg").includes(term)
+          || element.symbol.toLocaleLowerCase("bg") === term || String(element.atomicNumber) === term;
+        const matchesCategory = !category || element.category === category;
+        const matchesFavorite = !favoriteCheckbox.checked || favorites.has(element.symbol);
+
+        cell.classList.toggle("filtered-out", !matchesFavorite);
+        cell.classList.toggle("dimmed", (!!term && !matchesTerm) || (!!category && !matchesCategory));
+        cell.classList.toggle("search-match", !!term && matchesTerm);
+        cell.classList.toggle("category-match", !!category && matchesCategory);
+        cell.classList.toggle("category-excluded", !!category && !matchesCategory);
+        cell.classList.toggle("search-excluded", !!term && !matchesTerm);
+        if ((!!category && !matchesCategory) || (!!term && !matchesTerm) || !matchesFavorite) {
+          if (expandedSymbol === element.symbol) closeExpanded();
+          if (previewSymbol === element.symbol) hideBrief(cell, button);
+        }
+      });
+    }
+    document.addEventListener("click", event => {
+      if (expandedSymbol && !event.target.closest(".element-cell")) closeExpanded();
+    });
+    search.addEventListener("input", applyFilters);
+    categoryFilter.addEventListener("change", applyFilters);
+    favoriteCheckbox.addEventListener("change", applyFilters);
+    document.getElementById("clearFilters").addEventListener("click", () => {
+      search.value = "";
+      const allCategories = categoryFilter.querySelector('input[name="category"][value=""]');
+      if (allCategories) allCategories.checked = true;
+      favoriteCheckbox.checked = false; applyFilters(); search.focus();
+    });
+    updateFavoriteUI();
+
+    const compareA = document.getElementById("compareA");
+    const compareB = document.getElementById("compareB");
+    [compareA, compareB].forEach(select => {
+      elements.forEach(element => {
+        const option = document.createElement("option"); option.value = element.symbol; option.textContent = `${element.name} (${element.symbol})`; select.append(option);
+      });
+    });
+    compareA.value = "H"; compareB.value = "O";
+    function renderCompare() {
+      const a = bySymbol.get(compareA.value), b = bySymbol.get(compareB.value);
+      const properties = [
+        ["Атомен номер", item => item.atomicNumber],
+        ["Атомна маса", item => `${item.mass} u`],
+        ["Вид", item => categoryNames[item.category]],
+        ["Период", item => item.period],
+        ["Състояние", item => item.phase]
+      ];
+      document.getElementById("compareGrid").innerHTML = [a, b].map(item =>
+        `<div class="compare-result"><strong>${item.name} (${item.symbol})</strong>${properties.map(([label, value]) => `<p>${label}: ${value(item)}</p>`).join("")}</div>`
+      ).join("");
+      let summary = a.symbol === b.symbol ? "Избрал си един и същ елемент два пъти."
+        : `${a.name} има атомен номер ${a.atomicNumber < b.atomicNumber ? "по-малък" : "по-голям"} от ${b.name}.`;
+      if (a.category === b.category && a.symbol !== b.symbol) summary += ` И двата елемента са от вида „${categoryNames[a.category]}“.`;
+      document.getElementById("compareSummary").textContent = summary;
+    }
+    compareA.addEventListener("change", renderCompare);
+    compareB.addEventListener("change", renderCompare);
+    renderCompare();
+
+    const mixSubstances = [
+      { id: "hydrogen", label: "Водород (H₂)", formula: "H₂", aliases: ["водород", "h", "h2", "h₂"] },
+      { id: "oxygen", label: "Кислород (O₂)", formula: "O₂", aliases: ["кислород", "o", "o2", "o₂"] },
+      { id: "sodium", label: "Натрий (Na)", formula: "Na", aliases: ["натрий", "na"] },
+      { id: "chlorine", label: "Хлор (Cl₂)", formula: "Cl₂", aliases: ["хлор", "cl", "cl2", "cl₂"] },
+      { id: "magnesium", label: "Магнезий (Mg)", formula: "Mg", aliases: ["магнезий", "mg"] },
+      { id: "iron", label: "Желязо (Fe)", formula: "Fe", aliases: ["желязо", "fe"] },
+      { id: "sulfur", label: "Сяра (S)", formula: "S", aliases: ["сяра", "s", "s8", "s₈"] },
+      { id: "vinegar", label: "Оцет (оцетна киселина)", formula: "CH₃COOH", aliases: ["оцет", "оцетна киселина", "ch3cooh", "ch₃cooh"] },
+      { id: "baking-soda", label: "Сода бикарбонат (NaHCO₃)", formula: "NaHCO₃", aliases: ["сода", "сода бикарбонат", "натриев хидрогенкарбонат", "nahco3", "nahco₃"] },
+      { id: "table-salt", label: "Готварска сол (NaCl)", formula: "NaCl", aliases: ["сол", "готварска сол", "натриев хлорид", "nacl"] },
+      { id: "water", label: "Вода (H₂O)", formula: "H₂O", aliases: ["вода", "h2o", "h₂o"] },
+      { id: "zinc", label: "Цинк (Zn)", formula: "Zn", aliases: ["цинк", "zn"] },
+      { id: "hydrochloric-acid", label: "Солна киселина (HCl)", formula: "HCl", aliases: ["солна киселина", "хлороводородна киселина", "hcl"] },
+      { id: "sodium-hydroxide", label: "Натриева основа (NaOH)", formula: "NaOH", aliases: ["натриева основа", "натриев хидроксид", "naoh"] },
+      { id: "calcium-carbonate", label: "Варовик / калциев карбонат (CaCO₃)", formula: "CaCO₃", aliases: ["варовик", "креда", "калциев карбонат", "caco3", "caco₃"] },
+      { id: "carbon", label: "Въглерод (C)", formula: "C", aliases: ["въглерод", "c"] },
+      { id: "copper", label: "Мед (Cu)", formula: "Cu", aliases: ["мед", "cu"] },
+      { id: "hydrogen-peroxide", label: "Водороден пероксид (H₂O₂)", formula: "H₂O₂", aliases: ["кислородна вода", "водороден пероксид", "h2o2", "h₂o₂"] },
+      { id: "manganese-dioxide", label: "Манганов диоксид (MnO₂)", formula: "MnO₂", aliases: ["манганов диоксид", "манганов(IV) оксид", "mno2", "mno₂"] },
+      { id: "potassium-iodide", label: "Калиев йодид (KI)", formula: "KI", aliases: ["калиев йодид", "ki"] },
+      { id: "silver-nitrate", label: "Сребърен нитрат (AgNO₃)", formula: "AgNO₃", aliases: ["сребърен нитрат", "agno3", "agno₃"] },
+      { id: "copper-sulfate", label: "Меден сулфат (CuSO₄)", formula: "CuSO₄", aliases: ["меден сулфат", "син камък", "cuso4", "cuso₄"] },
+      { id: "calcium-oxide", label: "Калциев оксид (CaO)", formula: "CaO", aliases: ["калциев оксид", "негасена вар", "cao"] },
+      { id: "calcium", label: "Калций (Ca)", formula: "Ca", aliases: ["калций", "ca"] },
+      { id: "sodium-carbonate", label: "Натриев карбонат (Na₂CO₃)", formula: "Na₂CO₃", aliases: ["натриев карбонат", "сода за пране", "na2co3", "na₂co₃"] }
+    ];
+    const reactantA = document.getElementById("reactantA");
+    const reactantB = document.getElementById("reactantB");
+    const mixResult = document.getElementById("mixResult");
+    const mixForm = document.getElementById("mixForm");
+    const mixByAlias = new Map();
+    mixSubstances.forEach(substance => substance.aliases.forEach(alias => {
+      mixByAlias.set(alias.toLocaleLowerCase("bg"), substance);
+    }));
+    const elementsByAlias = new Map();
+    elements.forEach(element => {
+      const substance = { id: `element-${element.symbol}`, label: `${element.name} (${element.symbol})`, formula: element.symbol };
+      elementsByAlias.set(element.name.toLocaleLowerCase("bg"), substance);
+      elementsByAlias.set(element.symbol.toLocaleLowerCase("bg"), substance);
+    });
+    function normalizeSubstance(value) {
+      return value.trim().replace(/\s+/g, " ").toLocaleLowerCase("bg");
+    }
+    function findSubstance(value) {
+      const normalized = normalizeSubstance(value);
+      return mixByAlias.get(normalized) || elementsByAlias.get(normalized);
+    }
+    function showMixMessage(message, output = mixResult) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = message;
+      output.replaceChildren(paragraph);
+    }
+    const productImages = {
+      water: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Схематична молекула вода">
+        <line x1="54" y1="43" x2="78" y2="49" stroke="#718096" stroke-width="5"/><line x1="82" y1="49" x2="106" y2="42" stroke="#718096" stroke-width="5"/>
+        <circle cx="80" cy="49" r="20" fill="#e86767"/><circle cx="49" cy="41" r="13" fill="#8bbcff"/><circle cx="111" cy="39" r="13" fill="#8bbcff"/>
+        <text x="74" y="55" fill="white" font-size="16" font-weight="700">O</text><text x="44" y="46" fill="white" font-size="13" font-weight="700">H</text><text x="106" y="44" fill="white" font-size="13" font-weight="700">H</text>
+        <text x="58" y="89" fill="currentColor" font-size="14">Молекула H₂O</text>
+      </svg>`,
+      salt: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Схематична кристална решетка на готварска сол">
+        <g font-size="10" font-weight="700" text-anchor="middle" fill="white">
+          <circle cx="43" cy="28" r="14" fill="#567fc4"/><text x="43" y="32">Na⁺</text><circle cx="76" cy="28" r="14" fill="#78a84d"/><text x="76" y="32">Cl⁻</text><circle cx="109" cy="28" r="14" fill="#567fc4"/><text x="109" y="32">Na⁺</text>
+          <circle cx="59" cy="57" r="14" fill="#78a84d"/><text x="59" y="61">Cl⁻</text><circle cx="92" cy="57" r="14" fill="#567fc4"/><text x="92" y="61">Na⁺</text>
+        </g><text x="54" y="91" fill="currentColor" font-size="13">Кристал NaCl</text>
+      </svg>`,
+      oxide: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Схематична решетка на магнезиев оксид">
+        <g text-anchor="middle" font-size="12" font-weight="700" fill="white">
+          <circle cx="48" cy="30" r="17" fill="#5696c8"/><text x="48" y="34">Mg</text><circle cx="83" cy="30" r="17" fill="#d66b66"/><text x="83" y="34">O</text><circle cx="118" cy="30" r="17" fill="#5696c8"/><text x="118" y="34">Mg</text>
+          <circle cx="65" cy="62" r="17" fill="#d66b66"/><text x="65" y="66">O</text><circle cx="100" cy="62" r="17" fill="#5696c8"/><text x="100" y="66">Mg</text>
+        </g><text x="53" y="92" fill="currentColor" font-size="13">Твърд MgO</text>
+      </svg>`,
+      sulfide: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Схематична твърда частица железен сулфид">
+        <path d="M45 17v25L25 75h110L115 42V17" fill="none" stroke="#8292a8" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M32 64h96l7 11H25z" fill="#454b55"/>
+        <circle cx="54" cy="59" r="6" fill="#d8bd4b"/><circle cx="78" cy="68" r="5" fill="#d8bd4b"/><circle cx="104" cy="58" r="6" fill="#d8bd4b"/>
+        <text x="57" y="91" fill="currentColor" font-size="13">Твърдо FeS</text>
+      </svg>`,
+      bubbles: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Отделят се газови мехурчета">
+        <path d="M37 24v42a9 9 0 0 0 9 9h68a9 9 0 0 0 9-9V24" fill="#8bc8e8" fill-opacity=".4" stroke="#6b9eb8" stroke-width="4"/>
+        <circle cx="63" cy="55" r="7" fill="#ffffff" fill-opacity=".85"/><circle cx="82" cy="43" r="9" fill="#ffffff" fill-opacity=".8"/><circle cx="101" cy="57" r="6" fill="#ffffff" fill-opacity=".9"/>
+        <text x="49" y="92" fill="currentColor" font-size="13">Отделя се газ</text>
+      </svg>`,
+      dissolved: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Натриеви и хлоридни йони, разпръснати във вода">
+        <path d="M35 21v47a8 8 0 0 0 8 8h74a8 8 0 0 0 8-8V21" fill="#8bc8e8" fill-opacity=".35" stroke="#6b9eb8" stroke-width="4"/>
+        <g text-anchor="middle" font-size="10" font-weight="700" fill="white"><circle cx="57" cy="43" r="12" fill="#567fc4"/><text x="57" y="47">Na⁺</text><circle cx="92" cy="35" r="12" fill="#78a84d"/><text x="92" y="39">Cl⁻</text><circle cx="108" cy="61" r="12" fill="#567fc4"/><text x="108" y="65">Na⁺</text><circle cx="68" cy="65" r="12" fill="#78a84d"/><text x="68" y="69">Cl⁻</text></g>
+      </svg>`,
+      ionic: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Схематична йонна кристална решетка">
+        <g text-anchor="middle" font-size="10" font-weight="700" fill="white"><circle cx="45" cy="32" r="15" fill="#78a84d"/><text x="45" y="36">Cl⁻</text><circle cx="80" cy="32" r="15" fill="#567fc4"/><text x="80" y="36">Mg²⁺</text><circle cx="115" cy="32" r="15" fill="#78a84d"/><text x="115" y="36">Cl⁻</text><circle cx="45" cy="62" r="15" fill="#78a84d"/><text x="45" y="66">Cl⁻</text><circle cx="80" cy="62" r="15" fill="#567fc4"/><text x="80" y="66">Mg²⁺</text><circle cx="115" cy="62" r="15" fill="#78a84d"/><text x="115" y="66">Cl⁻</text></g>
+        <text x="55" y="92" fill="currentColor" font-size="13">Йонно съединение</text>
+      </svg>`,
+      copperOxide: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Схематично черно покритие от меден оксид">
+        <path d="M35 19v48a9 9 0 0 0 9 9h72a9 9 0 0 0 9-9V19" fill="#8bc8e8" fill-opacity=".2" stroke="#8292a8" stroke-width="4"/>
+        <path d="M39 59h82v9a8 8 0 0 1-8 8H47a8 8 0 0 1-8-8z" fill="#30343b"/><circle cx="61" cy="55" r="5" fill="#393d44"/><circle cx="91" cy="52" r="6" fill="#393d44"/>
+        <text x="58" y="92" fill="currentColor" font-size="13">Меден оксид CuO</text>
+      </svg>`,
+      rust: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Схематично ръждясала желязна повърхност">
+        <rect x="28" y="28" width="104" height="42" rx="8" fill="#8995a5"/><path d="M34 43l18-8 12 11 17-13 13 10 18-7 14 12-10 18H39z" fill="#a84f32"/>
+        <text x="57" y="91" fill="currentColor" font-size="13">Железни оксиди</text>
+      </svg>`,
+      hydroxide: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Схематична бяла суспензия на калциев хидроксид">
+        <path d="M38 20v47a9 9 0 0 0 9 9h66a9 9 0 0 0 9-9V20" fill="#8bc8e8" fill-opacity=".25" stroke="#8292a8" stroke-width="4"/>
+        <path d="M42 59h76v8a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8z" fill="#f3f4ed"/>
+        <text x="48" y="92" fill="currentColor" font-size="13">Ca(OH)₂ · варна вода</text>
+      </svg>`,
+      yellowPrecipitate: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Жълта утайка от сребърен йодид">
+        <path d="M38 20v47a9 9 0 0 0 9 9h66a9 9 0 0 0 9-9V20" fill="#8bc8e8" fill-opacity=".25" stroke="#8292a8" stroke-width="4"/>
+        <path d="M42 60h76v7a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8z" fill="#e6c845"/>
+        <text x="57" y="92" fill="currentColor" font-size="13">Жълта утайка AgI</text>
+      </svg>`,
+      bluePrecipitate: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Синя утайка от меден хидроксид">
+        <path d="M38 20v47a9 9 0 0 0 9 9h66a9 9 0 0 0 9-9V20" fill="#8bc8e8" fill-opacity=".25" stroke="#8292a8" stroke-width="4"/>
+        <path d="M42 58h76v9a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8z" fill="#279ac3"/>
+        <text x="47" y="92" fill="currentColor" font-size="13">Синя утайка Cu(OH)₂</text>
+      </svg>`,
+      silverChloride: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Бяла утайка от сребърен хлорид">
+        <path d="M38 20v47a9 9 0 0 0 9 9h66a9 9 0 0 0 9-9V20" fill="#8bc8e8" fill-opacity=".25" stroke="#8292a8" stroke-width="4"/>
+        <path d="M42 57h76v10a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8z" fill="#f3f4ed"/>
+        <text x="53" y="92" fill="currentColor" font-size="13">Бяла утайка AgCl</text>
+      </svg>`,
+      copperDeposit: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Медта се утаява върху желязото">
+        <path d="M37 23v45a9 9 0 0 0 9 9h68a9 9 0 0 0 9-9V23" fill="#8bc8e8" fill-opacity=".25" stroke="#8292a8" stroke-width="4"/>
+        <path d="M48 53h64v17H48z" fill="#c47b45"/><path d="M58 48v26m20-26v26m20-26v26" stroke="#e1a16d" stroke-width="4"/>
+        <text x="49" y="92" fill="currentColor" font-size="13">Отделя се метална Cu</text>
+      </svg>`,
+      unchanged: `<svg class="product-illustration" viewBox="0 0 160 95" role="img" aria-label="Частиците остават непроменени">
+        <path d="M37 20v47a9 9 0 0 0 9 9h68a9 9 0 0 0 9-9V20" fill="#8bc8e8" fill-opacity=".18" stroke="#8292a8" stroke-width="4"/>
+        <circle cx="66" cy="48" r="15" fill="#8bbcff"/><circle cx="98" cy="48" r="15" fill="#e69a72"/>
+        <text x="52" y="88" fill="currentColor" font-size="13">Частиците остават</text>
+      </svg>`
+    };
+    const mixingScenarios = {
+      "hydrogen|oxygen": {
+        equation: "2H₂ + O₂ → 2H₂O",
+        reactants: ["H₂", "H₂", "O₂"], products: ["H₂O", "H₂O"], visual: "molecule",
+        image: productImages.water,
+        visualDescription: "Две молекули водород и една молекула кислород образуват две молекули вода.",
+        explanation: "При подходящи условия водородът и кислородът реагират и образуват вода.",
+        note: "В действителност реакцията изисква запалване и може да е взривна. Това е само анимация."
+      },
+      "chlorine|hydrogen": {
+        equation: "H₂ + Cl₂ → 2HCl",
+        reactants: ["H₂", "Cl₂"], products: ["HCl", "HCl"], visual: "bubbles",
+        image: productImages.bubbles,
+        visualDescription: "Водород и хлор образуват хлороводород.",
+        explanation: "При осветяване водородът и хлорът могат да се съединят и да образуват хлороводород.",
+        note: "Хлорът е токсичен, а реакцията може да протече бурно. Само учебна симулация."
+      },
+      "chlorine|sodium": {
+        equation: "2Na + Cl₂ → 2NaCl",
+        reactants: ["Na", "Na", "Cl₂"], products: ["NaCl", "NaCl"], visual: "crystal",
+        image: productImages.salt,
+        visualDescription: "Натрий и хлор образуват натриев хлорид.",
+        explanation: "Натрият и хлорът образуват натриев хлорид — съединението в готварската сол.",
+        note: "Хлорът е токсичен, а реакцията е бурна. Не опитвай това в реалността."
+      },
+      "magnesium|oxygen": {
+        equation: "2Mg + O₂ → 2MgO",
+        reactants: ["Mg", "Mg", "O₂"], products: ["MgO", "MgO"], visual: "glow",
+        image: productImages.oxide,
+        visualDescription: "Магнезий и кислород образуват магнезиев оксид.",
+        explanation: "Магнезият се съединява с кислорода и се образува твърд магнезиев оксид.",
+        note: "Реакцията изисква силно нагряване и може да отдели ярка светлина. Само симулация."
+      },
+      "iron|sulfur": {
+        equation: "Fe + S → FeS",
+        reactants: ["Fe", "S"], products: ["FeS"], visual: "solid",
+        image: productImages.sulfide,
+        visualDescription: "Желязо и сяра образуват железен сулфид.",
+        explanation: "При нагряване желязото и сярата могат да образуват ново съединение — железен сулфид.",
+        note: "Това е опростен учебен модел; не провеждай реакцията самостоятелно."
+      },
+      "baking-soda|vinegar": {
+        equation: "CH₃COOH + NaHCO₃ → CH₃COONa + CO₂↑ + H₂O",
+        reactants: ["CH₃COOH", "NaHCO₃"], products: ["CH₃COONa", "H₂O", "CO₂↑"], visual: "bubbles",
+        image: productImages.bubbles,
+        visualDescription: "Оцетна киселина и сода образуват натриев ацетат, вода и мехурчета въглероден диоксид.",
+        explanation: "Киселината реагира със содата. Отделя се въглероден диоксид, който се вижда като мехурчета.",
+        note: "Симулацията показва само общия резултат от реакцията."
+      },
+      "table-salt|water": {
+        equation: "NaCl(s) → Na⁺(aq) + Cl⁻(aq)",
+        reactants: ["NaCl", "H₂O"], products: ["Na⁺", "Cl⁻"], visual: "dissolve",
+        image: productImages.dissolved,
+        visualDescription: "Кристалната сол се разтваря във вода и се разделя на натриеви и хлоридни йони.",
+        explanation: "Солта се разтваря: частиците се разпръсват във водата като натриеви и хлоридни йони. Това е разтваряне, а не образуване на ново вещество.",
+        note: "Уравнението показва опростен модел на разтварянето."
+      },
+      "hydrochloric-acid|zinc": {
+        equation: "Zn + 2HCl → ZnCl₂ + H₂↑",
+        reactants: ["Zn", "HCl", "HCl"], products: ["ZnCl₂", "H₂↑"], visual: "bubbles",
+        image: productImages.bubbles,
+        visualDescription: "Цинкът реагира със солна киселина и се отделя водород.",
+        explanation: "Цинкът измества водорода от солната киселина и се образува цинков хлорид.",
+        note: "Солната киселина е корозивна, а водородът е запалим. Само учебна симулация."
+      },
+      "hydrochloric-acid|magnesium": {
+        equation: "Mg + 2HCl → MgCl₂ + H₂↑",
+        reactants: ["Mg", "HCl", "HCl"], products: ["MgCl₂", "H₂↑"], visual: "bubbles",
+        image: productImages.ionic,
+        visualDescription: "Магнезият реагира със солна киселина и образува магнезиев хлорид и водород.",
+        explanation: "Магнезият измества водорода от киселината; отделят се мехурчета водород.",
+        note: "Солната киселина е корозивна, а водородът е запалим. Само учебна симулация."
+      },
+      "hydrochloric-acid|iron": {
+        equation: "Fe + 2HCl → FeCl₂ + H₂↑",
+        reactants: ["Fe", "HCl", "HCl"], products: ["FeCl₂", "H₂↑"], visual: "bubbles",
+        image: productImages.bubbles,
+        visualDescription: "Желязото реагира със солна киселина и се отделя водород.",
+        explanation: "Желязото измества водорода от солната киселина и се образуват железен(II) хлорид и водород.",
+        note: "Солната киселина е корозивна, а водородът е запалим. Само учебна симулация."
+      },
+      "calcium-carbonate|hydrochloric-acid": {
+        equation: "CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O",
+        reactants: ["CaCO₃", "HCl", "HCl"], products: ["CaCl₂", "CO₂↑", "H₂O"], visual: "bubbles",
+        image: productImages.bubbles,
+        visualDescription: "Калциевият карбонат реагира с киселина и отделя въглероден диоксид.",
+        explanation: "Карбонатите с киселини образуват сол, вода и въглероден диоксид.",
+        note: "Това е модел на реакция; не смесвай киселини с неизвестни вещества."
+      },
+      "hydrogen-peroxide|manganese-dioxide": {
+        equation: "2H₂O₂ → 2H₂O + O₂↑ (катализатор MnO₂)",
+        reactants: ["H₂O₂", "H₂O₂", "MnO₂"], products: ["H₂O", "H₂O", "O₂↑"], visual: "bubbles",
+        image: productImages.bubbles,
+        visualDescription: "Водородният пероксид се разлага до вода и кислород; мангановият диоксид е катализатор.",
+        explanation: "Катализаторът ускорява разлагането на водородния пероксид, без да се изразходва в уравнението.",
+        note: "Използват се различни концентрации и условия; това е само опростена симулация."
+      },
+      "hydrochloric-acid|sodium-hydroxide": {
+        equation: "HCl + NaOH → NaCl + H₂O",
+        reactants: ["HCl", "NaOH"], products: ["NaCl", "H₂O"], visual: "dissolve",
+        image: productImages.dissolved,
+        visualDescription: "Солна киселина и натриева основа се неутрализират и образуват сол и вода.",
+        explanation: "При неутрализация киселина и основа образуват сол и вода.",
+        note: "И двете вещества са корозивни; реакцията може да отдели топлина. Само симулация."
+      },
+      "carbon|oxygen": {
+        equation: "C + O₂ → CO₂",
+        reactants: ["C", "O₂"], products: ["CO₂"], visual: "bubbles",
+        image: productImages.bubbles,
+        visualDescription: "При пълно горене въглеродът реагира с кислород и образува въглероден диоксид.",
+        explanation: "При достатъчно кислород продуктът на пълното горене на въглерода е въглероден диоксид.",
+        note: "Горенето може да е опасно; не провеждай опити без учител."
+      },
+      "copper|oxygen": {
+        equation: "2Cu + O₂ → 2CuO",
+        reactants: ["Cu", "Cu", "O₂"], products: ["CuO", "CuO"], visual: "solid",
+        image: productImages.copperOxide,
+        visualDescription: "Медта се окислява и се образува черен меден(II) оксид.",
+        explanation: "При нагряване медта може да се съедини с кислорода от въздуха и да образува меден оксид.",
+        note: "Уравнението е схематично; нагряването не е за самостоятелен опит."
+      },
+      "iron|oxygen": {
+        equation: "4Fe + 3O₂ → 2Fe₂O₃",
+        reactants: ["Fe", "Fe", "O₂"], products: ["Fe₂O₃", "Fe₂O₃"], visual: "solid",
+        image: productImages.rust,
+        visualDescription: "Желязото реагира с кислород и се образуват железни оксиди.",
+        explanation: "Уравнението показва опростен модел на окисляването на желязото. Истинската ръжда съдържа и вода.",
+        note: "Ръждясването е по-сложен процес от показаното уравнение."
+      },
+      "calcium-oxide|water": {
+        equation: "CaO + H₂O → Ca(OH)₂",
+        reactants: ["CaO", "H₂O"], products: ["Ca(OH)₂"], visual: "solid",
+        image: productImages.hydroxide,
+        visualDescription: "Калциевият оксид реагира с вода и образува калциев хидроксид.",
+        explanation: "Получава се калциев хидроксид, познат и като гасена вар.",
+        note: "Реакцията отделя много топлина, а калциевият оксид е разяждащ. Само симулация."
+      },
+      "calcium|water": {
+        equation: "Ca + 2H₂O → Ca(OH)₂ + H₂↑",
+        reactants: ["Ca", "H₂O", "H₂O"], products: ["Ca(OH)₂", "H₂↑"], visual: "bubbles",
+        image: productImages.hydroxide,
+        visualDescription: "Калцият реагира с вода и образува калциев хидроксид и водород.",
+        explanation: "Калцият измества водорода от водата; образуват се калциев хидроксид и водород.",
+        note: "Отделя се запалим водород. Само учебна симулация."
+      },
+      "sodium|water": {
+        equation: "2Na + 2H₂O → 2NaOH + H₂↑",
+        reactants: ["Na", "Na", "H₂O", "H₂O"], products: ["NaOH", "NaOH", "H₂↑"], visual: "bubbles",
+        image: productImages.bubbles,
+        visualDescription: "Натрият реагира с вода и се отделят водород и топлина.",
+        explanation: "Натрият измества водорода от водата; образуват се натриева основа и водород.",
+        note: "Реакцията е силно бурна и опасна. Не провеждай опит; това е само симулация."
+      },
+      "hydrochloric-acid|sodium-carbonate": {
+        equation: "Na₂CO₃ + 2HCl → 2NaCl + CO₂↑ + H₂O",
+        reactants: ["Na₂CO₃", "HCl", "HCl"], products: ["NaCl", "NaCl", "CO₂↑", "H₂O"], visual: "bubbles",
+        image: productImages.bubbles,
+        visualDescription: "Натриевият карбонат реагира със солна киселина и се отделя въглероден диоксид.",
+        explanation: "Карбонатът с киселина образува натриев хлорид, вода и мехурчета въглероден диоксид.",
+        note: "Солната киселина е корозивна. Това е само учебен модел."
+      },
+      "potassium-iodide|silver-nitrate": {
+        equation: "KI + AgNO₃ → AgI↓ + KNO₃",
+        reactants: ["KI", "AgNO₃"], products: ["AgI↓", "KNO₃"], visual: "crystal",
+        image: productImages.yellowPrecipitate,
+        visualDescription: "При смесване на разтворите се образува жълта утайка от сребърен йодид.",
+        explanation: "Йоните Ag⁺ и I⁻ образуват трудноразтворимия сребърен йодид, който се утаява.",
+        note: "Съединенията на среброто не са за самостоятелни опити."
+      },
+      "silver-nitrate|table-salt": {
+        equation: "AgNO₃ + NaCl → AgCl↓ + NaNO₃",
+        reactants: ["AgNO₃", "NaCl"], products: ["AgCl↓", "NaNO₃"], visual: "crystal",
+        image: productImages.silverChloride,
+        visualDescription: "При смесване на разтворите се образува бяла утайка от сребърен хлорид.",
+        explanation: "Сребърните и хлоридните йони образуват трудноразтворим сребърен хлорид, който се утаява.",
+        note: "Съединенията на среброто не са за самостоятелни опити."
+      },
+      "hydrochloric-acid|silver-nitrate": {
+        equation: "HCl + AgNO₃ → AgCl↓ + HNO₃",
+        reactants: ["HCl", "AgNO₃"], products: ["AgCl↓", "HNO₃"], visual: "crystal",
+        image: productImages.silverChloride,
+        visualDescription: "При смесване се образува бяла утайка от сребърен хлорид.",
+        explanation: "Сребърните и хлоридните йони образуват трудноразтворим сребърен хлорид.",
+        note: "Солната киселина е корозивна, а съединенията на среброто не са за самостоятелни опити."
+      },
+      "copper-sulfate|iron": {
+        equation: "Fe + CuSO₄ → FeSO₄ + Cu",
+        reactants: ["Fe", "CuSO₄"], products: ["FeSO₄", "Cu"], visual: "solid",
+        image: productImages.copperDeposit,
+        visualDescription: "Желязото измества медта от разтвор на меден сулфат; медта се отлага върху желязото.",
+        explanation: "По-активното желязо измества медта от нейното съединение.",
+        note: "Това е схематична симулация, не инструкция за провеждане на реакция."
+      },
+      "copper-sulfate|sodium-hydroxide": {
+        equation: "CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄",
+        reactants: ["CuSO₄", "NaOH", "NaOH"], products: ["Cu(OH)₂↓", "Na₂SO₄"], visual: "crystal",
+        image: productImages.bluePrecipitate,
+        visualDescription: "Меден сулфат и натриева основа образуват синя утайка от меден хидроксид.",
+        explanation: "Медният хидроксид е трудноразтворим и отделя синя утайка.",
+        note: "Натриевата основа е корозивна; само учебна симулация."
+      },
+      "chlorine|magnesium": {
+        equation: "Mg + Cl₂ → MgCl₂",
+        reactants: ["Mg", "Cl₂"], products: ["MgCl₂"], visual: "crystal",
+        image: productImages.ionic,
+        visualDescription: "Магнезий и хлор образуват магнезиев хлорид.",
+        explanation: "Магнезият се съединява с хлора и се получава йонното съединение магнезиев хлорид.",
+        note: "Хлорът е токсичен, а реакцията е бурна. Само симулация."
+      },
+      "oxygen|sulfur": {
+        equation: "S + O₂ → SO₂",
+        reactants: ["S", "O₂"], products: ["SO₂"], visual: "bubbles",
+        image: productImages.bubbles,
+        visualDescription: "При горене на сяра в кислород се образува серен диоксид.",
+        explanation: "Сярата се съединява с кислорода и се образува серен диоксид.",
+        note: "Серният диоксид е вреден газ; само учебна симулация."
+      }
+    };
+    function renderMixResult(firstInput = reactantA.value, secondInput = reactantB.value, output = mixResult, laboratory = false) {
+      const first = findSubstance(firstInput);
+      const second = findSubstance(secondInput);
+      if (!firstInput.trim() || !secondInput.trim()) {
+        showMixMessage("Въведи и двете вещества, за да попиташ какво ще се случи.", output);
+        return;
+      }
+      if (!first || !second) {
+        showMixMessage("Не разпознах едното или и двете вещества. Опитай с име или формула от примерите под полетата.", output);
+        return;
+      }
+      const question = `Какво ще стане, ако се смесят ${first.label} и ${second.label}?`;
+      const key = [first.id, second.id].sort().join("|");
+      const scenario = mixingScenarios[key] || {
+        equation: `${first.formula} + ${second.formula} → ${first.formula} + ${second.formula}`,
+        reactants: [first.formula, second.formula],
+        products: [first.formula, second.formula],
+        visual: "unchanged",
+        image: productImages.unchanged,
+        visualDescription: "В опростения учебен модел частиците остават непроменени.",
+        explanation: `В този опростен учебен модел ${first.label} и ${second.label} не си взаимодействат — частиците остават непроменени.`,
+        note: "Това означава, че за тази двойка няма реакция, зададена в модела; реалният резултат може да зависи от температурата, налягането и други условия."
+      };
+      const reactantParticles = scenario.reactants.map(formula => `<span class="mix-particle">${formula}</span>`).join("");
+      const productParticles = scenario.products.map(formula =>
+        `<span class="mix-product${formula === "CO₂↑" ? " mix-gas" : ""}">${formula}</span>`
+      ).join("");
+      const bubbles = scenario.visual === "bubbles" ? '<span class="gas-bubble one" aria-hidden="true"></span><span class="gas-bubble two" aria-hidden="true"></span>' : "";
+      if (laboratory) {
+        const productFormula = scenario.products.join(" + ");
+        const sediment = ["crystal", "solid"].includes(scenario.visual) ? '<span class="lab-sediment" aria-hidden="true"></span>' : "";
+        const bubbles = scenario.visual === "bubbles"
+          ? '<span class="lab-bubble one" aria-hidden="true"></span><span class="lab-bubble two" aria-hidden="true"></span>'
+          : "";
+        output.innerHTML = `
+          <p class="mix-question">${question}</p>
+          <div class="lab-scene playing ${scenario.visual}" role="img" aria-label="${scenario.visualDescription}">
+            <div class="lab-vessel source-a">
+              <span class="lab-vessel-label">Реагент A</span><span class="lab-vessel-formula">${first.formula}</span>
+              <span class="lab-vessel-name">${first.label}</span><span class="lab-liquid"></span>
+            </div>
+            <span class="lab-transfer" aria-hidden="true">＋</span>
+            <div class="lab-vessel source-b">
+              <span class="lab-vessel-label">Реагент B</span><span class="lab-vessel-formula">${second.formula}</span>
+              <span class="lab-vessel-name">${second.label}</span><span class="lab-liquid"></span>
+            </div>
+            <span class="lab-transfer" aria-hidden="true">→</span>
+            <div class="lab-vessel product-vessel">
+              <span class="lab-vessel-label">След симулацията</span><span class="lab-vessel-formula">${productFormula}</span>
+              <span class="lab-vessel-name">${scenario.visualDescription}</span>
+              <span class="lab-liquid"></span>${sediment}${bubbles}
+            </div>
+            <p class="lab-result-caption">Виртуална демонстрация · без реални вещества</p>
+          </div>
+          <p class="mix-formula"><strong>Уравнение / модел:</strong><br><code class="mix-equation">${scenario.equation}</code></p>
+          <p class="mix-explanation"><strong>Наблюдение:</strong> ${scenario.explanation}</p>
+          <div class="lab-illustration">${scenario.image}</div>
+          <p class="equation-note">${scenario.note}</p>`;
+        return;
+      }
+      output.innerHTML = `
+        <p class="mix-question">${question}</p>
+        <div class="mix-stage playing ${scenario.visual}" role="img" aria-label="${scenario.visualDescription}">
+          <div class="mix-vessel mix-reactant-vessel"><span class="mix-vessel-label">Преди</span>${reactantParticles}</div>
+          <span class="mix-arrow" aria-hidden="true">→</span>
+          <div class="mix-vessel mix-product-vessel"><span class="mix-vessel-label">След това</span>${productParticles}${bubbles}${scenario.image}</div>
+        </div>
+        <p class="mix-formula"><strong>Уравнение / модел:</strong><br><code class="mix-equation">${scenario.equation}</code></p>
+        <p class="mix-explanation"><strong>Какво се случва:</strong> ${scenario.explanation}</p>
+        <p class="equation-note">${scenario.note}</p>`;
+    }
+    mixForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!requireSession()) return;
+      renderMixResult();
+    });
+
+    const labForm = document.getElementById("labForm");
+    const labReactantA = document.getElementById("labReactantA");
+    const labReactantB = document.getElementById("labReactantB");
+    const labResult = document.getElementById("labResult");
+    mixSubstances.forEach(substance => {
+      [labReactantA, labReactantB].forEach(select => {
+        const option = document.createElement("option");
+        option.value = substance.aliases[0];
+        option.textContent = substance.label;
+        select.append(option);
+      });
+    });
+    labReactantA.value = "водород";
+    labReactantB.value = "кислород";
+    labForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!requireSession()) return;
+      renderMixResult(labReactantA.value, labReactantB.value, labResult, true);
+    });
+
+    const chemikoForm = document.getElementById("chemikoForm");
+    const chemikoInput = document.getElementById("chemikoInput");
+    const chemikoMessages = document.getElementById("chemikoMessages");
+    const chemikoSuggestions = [...document.querySelectorAll(".chat-suggestion")];
+    const classScheduleForm = document.getElementById("classScheduleForm");
+    const classDayInput = document.getElementById("classDay");
+    const classTimeInput = document.getElementById("classTime");
+    const reminderLeadInput = document.getElementById("reminderLead");
+    const classScheduleList = document.getElementById("classScheduleList");
+    const nextChemistryClass = document.getElementById("nextChemistryClass");
+    const studyReminderStatus = document.getElementById("studyReminderStatus");
+    const enableNotifications = document.getElementById("enableNotifications");
+    const studyReminderToast = document.getElementById("studyReminderToast");
+    const studyReminderToastText = document.getElementById("studyReminderToastText");
+    const scheduleStorageKey = "chemistry-helper-class-schedule";
+    const weekdayNames = ["Неделя", "Понеделник", "Вторник", "Сряда", "Четвъртък", "Петък", "Събота"];
+    function normalizeClassTime(value) {
+      const match = typeof value === "string" && value.match(/^([01]\d|2[0-3]):([0-5]\d)(?::[0-5]\d(?:\.\d+)?)?$/);
+      return match ? `${match[1]}:${match[2]}` : "";
+    }
+    function setReminderStatus(message) {
+      studyReminderStatus.textContent = message;
+    }
+    function showStudyReminderToast(message) {
+      studyReminderToastText.textContent = message;
+      studyReminderToast.hidden = false;
+    }
+    document.getElementById("dismissStudyReminder").addEventListener("click", () => {
+      studyReminderToast.hidden = true;
+    });
+    function loadClassSchedule() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(scheduleStorageKey) || "[]");
+        if (!Array.isArray(saved)) throw new Error("Запазеният график няма правилен формат.");
+        const valid = saved.filter(entry =>
+          entry && typeof entry.id === "string" &&
+          Number(entry.day) >= 1 && Number(entry.day) <= 7 &&
+          normalizeClassTime(entry.time) !== "" &&
+          [1, 3, 24, 48].includes(Number(entry.reminderHours))
+        );
+        if (valid.length !== saved.length) setReminderStatus("Част от запазения график беше невалиден и не беше зареден.");
+        return valid.map(entry => ({
+          id: entry.id,
+          day: Number(entry.day),
+          time: normalizeClassTime(entry.time),
+          reminderHours: Number(entry.reminderHours),
+          lastNotifiedOccurrence: typeof entry.lastNotifiedOccurrence === "string" ? entry.lastNotifiedOccurrence : ""
+        }));
+      } catch (error) {
+        setReminderStatus(`Не успях да заредя запазения график: ${error.message}`);
+        return [];
+      }
+    }
+    let classSchedule = loadClassSchedule();
+    function saveClassSchedule() {
+      try {
+        localStorage.setItem(scheduleStorageKey, JSON.stringify(classSchedule));
+        return true;
+      } catch (error) {
+        setReminderStatus(`Не успях да запазя графика в този браузър: ${error.message}`);
+        return false;
+      }
+    }
+    function nextClassDate(entry, now = new Date()) {
+      const [hours, minutes] = entry.time.split(":").map(Number);
+      const targetDay = Number(entry.day) % 7;
+      const daysUntil = (targetDay - now.getDay() + 7) % 7;
+      const lesson = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntil, hours, minutes);
+      if (lesson <= now) lesson.setDate(lesson.getDate() + 7);
+      return lesson;
+    }
+    function formatClassDate(date) {
+      const dayAndDate = date.toLocaleDateString("bg-BG", { weekday: "long", day: "numeric", month: "long" });
+      const time = date.toLocaleTimeString("bg-BG", { hour: "2-digit", minute: "2-digit" });
+      return `${dayAndDate} в ${time}`;
+    }
+    function reminderLeadText(hours) {
+      if (hours === 1) return "1 час";
+      if (hours === 3) return "3 часа";
+      return hours === 24 ? "1 ден" : "2 дни";
+    }
+    function renderClassSchedule() {
+      classScheduleList.replaceChildren();
+      if (!classSchedule.length) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent = "Все още няма добавени часове.";
+        classScheduleList.append(emptyMessage);
+        nextChemistryClass.textContent = "Добави ден и час, за да планира Химико напомнянията.";
+        return;
+      }
+      const upcoming = classSchedule.map((entry, index) => ({
+        entry,
+        index,
+        lesson: nextClassDate(entry)
+      })).sort((a, b) => a.lesson - b.lesson);
+      upcoming.forEach(({ entry, index, lesson }) => {
+        const row = document.createElement("div");
+        row.className = "schedule-item";
+        row.setAttribute("role", "listitem");
+        const details = document.createElement("div");
+        const heading = document.createElement("strong");
+        heading.textContent = `${weekdayNames[Number(entry.day) % 7]} · ${entry.time}`;
+        const description = document.createElement("p");
+        const alreadyReminded = entry.lastNotifiedOccurrence === lesson.toISOString();
+        description.textContent = `Следващ урок: ${formatClassDate(lesson)} · ${alreadyReminded ? "Химико вече ти напомни" : `Напомняне ${reminderLeadText(entry.reminderHours)} преди`}`;
+        details.append(heading, description);
+        const removeButton = document.createElement("button");
+        removeButton.className = "button secondary small";
+        removeButton.type = "button";
+        removeButton.textContent = "Премахни";
+        removeButton.setAttribute("aria-label", `Премахни часа по химия ${weekdayNames[Number(entry.day) % 7]} в ${entry.time}`);
+        removeButton.addEventListener("click", () => {
+          if (!requireSession()) return;
+          classSchedule.splice(index, 1);
+          const saved = saveClassSchedule();
+          renderClassSchedule();
+          if (saved) setReminderStatus("Премахнах часа от графика.");
+        });
+        row.append(details, removeButton);
+        classScheduleList.append(row);
+      });
+      const next = upcoming[0];
+      const reminderAt = new Date(next.lesson.getTime() - next.entry.reminderHours * 60 * 60 * 1000);
+      const alreadyReminded = next.entry.lastNotifiedOccurrence === next.lesson.toISOString();
+      nextChemistryClass.textContent = alreadyReminded
+        ? `Следващият час е ${formatClassDate(next.lesson)}. Химико вече ти напомни да преговориш.`
+        : `Следващият час е ${formatClassDate(next.lesson)}. Напомнянето е планирано за ${formatClassDate(reminderAt)}.`;
+    }
+    function checkStudyReminders() {
+      const now = new Date();
+      let reminderSent = false;
+      classSchedule.forEach(entry => {
+        const lesson = nextClassDate(entry, now);
+        const occurrence = lesson.toISOString();
+        const reminderAt = new Date(lesson.getTime() - entry.reminderHours * 60 * 60 * 1000);
+        if (now < reminderAt || now >= lesson || entry.lastNotifiedOccurrence === occurrence) return;
+        entry.lastNotifiedOccurrence = occurrence;
+        reminderSent = true;
+        const saved = saveClassSchedule();
+        const reminderText = `Химико напомня: време е да преговориш химията. Следващият ти час е ${formatClassDate(lesson)}.`;
+        if (saved) setReminderStatus(reminderText);
+        showStudyReminderToast(reminderText);
+        if ("Notification" in window && Notification.permission === "granted") {
+          try {
+            new Notification("Всезнаещият Химико", {
+              body: `Време е да учиш за часа по химия ${formatClassDate(lesson)}.`,
+              tag: `chemistry-class-${entry.id}`
+            });
+          } catch (error) {
+            setReminderStatus(`${reminderText} Не успях да покажа системно известие: ${error.message}`);
+            showStudyReminderToast(`${reminderText} Не успях да покажа системно известие: ${error.message}`);
+          }
+        }
+      });
+      if (reminderSent) renderClassSchedule();
+    }
+    classScheduleForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!requireSession()) return;
+      const day = Number(classDayInput.value);
+      const time = normalizeClassTime(classTimeInput.value);
+      if (!time) {
+        setReminderStatus("Въведи валиден час във формат час:минути.");
+        return;
+      }
+      if (classSchedule.some(entry => entry.day === day && entry.time === time)) {
+        setReminderStatus("Този ден и час вече са добавени.");
+        return;
+      }
+      classSchedule.push({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        day,
+        time,
+        reminderHours: Number(reminderLeadInput.value),
+        lastNotifiedOccurrence: ""
+      });
+      const saved = saveClassSchedule();
+      classScheduleForm.reset();
+      reminderLeadInput.value = "24";
+      renderClassSchedule();
+      if (!saved) return;
+      setReminderStatus("Запазих часа. Химико ще ти напомни преди урока, докато страницата е отворена.");
+      checkStudyReminders();
+    });
+    enableNotifications.addEventListener("click", async () => {
+      if (!requireSession()) return;
+      if (!("Notification" in window)) {
+        setReminderStatus("Този браузър не поддържа системни известия. Напомнянията ще се показват само в страницата.");
+        return;
+      }
+      if (!window.isSecureContext) {
+        setReminderStatus("Браузърът не разрешава системни известия за този адрес. Напомнянията ще се показват само в страницата.");
+        return;
+      }
+      try {
+        const permission = await Notification.requestPermission();
+        setReminderStatus(permission === "granted"
+          ? "Системните известия са разрешени. Химико ще напомня, докато страницата е отворена."
+          : "Известията не са разрешени. Напомнянията ще се показват само в страницата.");
+        checkStudyReminders();
+      } catch (error) {
+        setReminderStatus(`Не успях да включа системните известия: ${error.message}`);
+      }
+    });
+    renderClassSchedule();
+    checkStudyReminders();
+    window.setInterval(checkStudyReminders, 60_000);
+    function addChemikoMessage(text, sender) {
+      const message = document.createElement("div");
+      message.className = `chat-message ${sender}`;
+      message.textContent = text;
+      chemikoMessages.append(message);
+      chemikoMessages.scrollTop = chemikoMessages.scrollHeight;
+      return message;
+    }
+    function answerChemiko(question) {
+      const normalized = question.toLocaleLowerCase("bg");
+      const asksStudySchedule = normalized.includes("напом")
+        || (normalized.includes("кога") && (normalized.includes("уч") || normalized.includes("час")));
+      if (asksStudySchedule) {
+        if (!classSchedule.length) return "Още нямам графика ти. Добави деня и часа на урока в секцията „Часове по химия и напомняния“ и ще ти кажа кога да преговориш.";
+        const next = classSchedule.map(entry => ({ entry, lesson: nextClassDate(entry) })).sort((a, b) => a.lesson - b.lesson)[0];
+        const reminderAt = new Date(next.lesson.getTime() - next.entry.reminderHours * 60 * 60 * 1000);
+        const alreadyReminded = next.entry.lastNotifiedOccurrence === next.lesson.toISOString();
+        const reminderMessage = alreadyReminded || reminderAt <= new Date()
+          ? "Вече е време да преговориш, а Химико ти изпрати напомняне."
+          : `Химико ще ти напомни да учиш ${formatClassDate(reminderAt)}.`;
+        return `Следващият ти час по химия е ${formatClassDate(next.lesson)}. ${reminderMessage} За автоматично напомняне страницата трябва да е отворена.`;
+      }
+      const numberMatch = normalized.match(/(?:атомен\s+номер|номер)\s*(\d{1,3})/);
+      if (numberMatch) {
+        const element = elements.find(item => item.atomicNumber === Number(numberMatch[1]));
+        if (element) return `Елементът с атомен номер ${element.atomicNumber} е ${element.name} (${element.symbol}).`;
+      }
+
+      const mentionedElement = elements.find(element =>
+        normalized.includes(element.name.toLocaleLowerCase("bg"))
+      ) || elements.find(element => {
+        const symbolPattern = new RegExp(`(^|[^a-z])${element.symbol.toLocaleLowerCase("bg")}($|[^a-z])`, "i");
+        return symbolPattern.test(question);
+      });
+      if (mentionedElement) {
+        const element = mentionedElement;
+        const detail = details[element.symbol];
+        const extra = detail ? ` ${detail[0]} ${detail[1]}` : "";
+        return `${element.name} (${element.symbol}) има атомен номер ${element.atomicNumber} и относителна атомна маса ${element.mass} u. Той е от група ${element.group}, период ${element.period}, вид „${categoryNames[element.category]}“, а при стайна температура е ${element.phase}.${extra}`;
+      }
+
+      if (normalized.includes("атом")) return "Атомът е най-малката частица на даден елемент, която запазва химичните му свойства. В ядрото има протони и неутрони, а около него се намират електрони.";
+      if (normalized.includes("молекул")) return "Молекулата е частица, съставена от два или повече атома, свързани помежду си. Например водата има формула H₂O.";
+      if (normalized.includes("йон")) return "Йонът е атом или група атоми с електричен заряд. Получава се, когато частица отдаде или приеме електрони.";
+      if (normalized.includes("груп")) return "Групите са вертикалните колони в периодичната таблица. Елементите в една група често имат сходни свойства.";
+      if (normalized.includes("период")) return "Периодите са хоризонталните редове в периодичната таблица. Номерът на периода е свързан с броя на електронните слоеве в атома.";
+      if (normalized.includes("символ")) return "Химичният символ е краткото означение на елемент. Първата му буква е главна, а втората, ако има такава, е малка — например Na за натрий.";
+      if (normalized.includes("киселин")) return "Киселините са вещества, които във воден разтвор дават водородни йони. Някои са корозивни; не смесвай химикали извън контролиран урок с учител.";
+      if (normalized.includes("основ")) return "Основите са вещества, които във воден разтвор могат да образуват хидроксидни йони. Някои, като натриевия хидроксид, са разяждащи.";
+      if (normalized.includes("уравнен") || normalized.includes("баланс") || normalized.includes("коефициент")) return "При изравняване на химично уравнение добавяме коефициенти, така че броят на атомите от всеки елемент да е еднакъв от двете страни. Индексите във формулите не се променят.";
+      if (normalized.includes("реакц") || normalized.includes("смес")) return "Резултатът от реакция зависи от веществата и условията. Можеш да провериш примерите в секцията „Игра“; това е само екранна симулация — не смесвай вещества в реалността.";
+      if (normalized.includes("опит") || normalized.includes("направя")) return "Мога да обясня теорията, но не провеждай химичен опит самостоятелно и не смесвай вещества. Обсъди го с учителя си и използвай само симулацията на сайта.";
+      if (normalized.includes("таблиц")) return "Периодичната таблица подрежда елементите по атомен номер и показва повтарящи се закономерности в свойствата им. Избери елемент в таблицата за подробности.";
+      return "Мога да помогна с данни за елементите от таблицата и с понятия като атом, молекула, йон, група, период и химично уравнение. Опитай например: „Разкажи ми за кислорода“.";
+    }
+    chemikoForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!requireSession()) return;
+      const question = chemikoInput.value.trim();
+      if (!question) return;
+      addChemikoMessage(question, "user");
+      chemikoInput.value = "";
+      chemikoInput.disabled = true;
+      const submitButton = chemikoForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      chemikoSuggestions.forEach(button => { button.disabled = true; });
+      const typingMessage = addChemikoMessage("Химико обмисля отговора…", "assistant typing");
+      fetch("/api/chemiko", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question })
+      })
+        .then(async response => {
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.answer || "В момента Химико не може да отговори.");
+          return data.answer;
+        })
+        .catch(error => error.message || "В момента Химико не може да отговори.")
+        .then(answer => {
+          typingMessage.remove();
+          addChemikoMessage(answer, "assistant");
+          chemikoInput.disabled = false;
+          submitButton.disabled = false;
+          chemikoSuggestions.forEach(button => { button.disabled = false; });
+          chemikoInput.focus();
+        });
+    });
+    chemikoSuggestions.forEach(button => {
+      button.addEventListener("click", () => {
+        chemikoInput.value = button.textContent;
+        chemikoForm.requestSubmit();
+      });
+    });
+
+    const quizQuestions = [
+      { question: "Кой е химичният символ на кислорода?", answer: "O", options: ["O", "Ox", "K", "C"] },
+      { question: "Кой елемент има атомен номер 6?", answer: "Въглерод", options: ["Азот", "Въглерод", "Кислород", "Бор"] },
+      { question: "Кои елементи са в една и съща група?", answer: "Литий и натрий", options: ["Литий и натрий", "Въглерод и кислород", "Хелий и литий", "Желязо и хлор"] },
+      { question: "Кой от тези елементи е благороден газ?", answer: "Неон", options: ["Хлор", "Натрий", "Неон", "Сяра"] },
+      { question: "Как се наричат хоризонталните редове в таблицата?", answer: "Периоди", options: ["Групи", "Периоди", "Блокове", "Съединения"] },
+      { question: "Кой елемент е течен при стайна температура?", answer: "Бром", options: ["Сяра", "Бром", "Натрий", "Мед"] }
+    ];
+    let quizIndex = 0, quizScore = 0, quizAnswered = false;
+    const quiz = document.getElementById("quiz");
+    function renderQuiz() {
+      if (quizIndex >= quizQuestions.length) {
+        quiz.innerHTML = `<p>Тестът е завършен! Резултат: <strong>${quizScore} от ${quizQuestions.length}</strong>.</p><button class="button" id="restartQuiz" type="button">Опитай отново</button>`;
+        document.getElementById("restartQuiz").addEventListener("click", () => { quizIndex = 0; quizScore = 0; quizAnswered = false; renderQuiz(); });
+        return;
+      }
+      const item = quizQuestions[quizIndex];
+      quiz.innerHTML = `<div class="quiz-progress">Въпрос ${quizIndex + 1} от ${quizQuestions.length} · Точки: ${quizScore}</div><h3>${item.question}</h3><div class="answers">${item.options.map(option => `<button class="answer" type="button">${option}</button>`).join("")}</div><div class="feedback" aria-live="polite"></div><button class="button small" id="nextQuestion" type="button" ${quizAnswered ? "" : "hidden"}>${quizIndex === quizQuestions.length - 1 ? "Виж резултата" : "Следващ въпрос"}</button>`;
+      quiz.querySelectorAll(".answer").forEach(button => button.addEventListener("click", () => {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        const correct = button.textContent === item.answer;
+        if (correct) quizScore++;
+        quiz.querySelectorAll(".answer").forEach(answer => {
+          answer.disabled = true;
+          if (answer.textContent === item.answer) answer.classList.add("correct");
+          else if (answer === button) answer.classList.add("wrong");
+        });
+        quiz.querySelector(".feedback").textContent = correct ? "Точно така!" : `Не съвсем. Верният отговор е: ${item.answer}.`;
+        document.getElementById("nextQuestion").hidden = false;
+      }));
+      document.getElementById("nextQuestion").addEventListener("click", () => { quizIndex++; quizAnswered = false; renderQuiz(); });
+    }
+    renderQuiz();
+
+    const flashcards = [
+      { front: "Кой елемент има символ Fe?", back: "Желязо · атомен номер 26" },
+      { front: "Кой елемент има атомен номер 8?", back: "Кислород · символ O" },
+      { front: "Кой елемент има символ Na?", back: "Натрий · атомен номер 11" },
+      { front: "Кой елемент е благороден газ със символ He?", back: "Хелий · атомен номер 2" },
+      { front: "Кой елемент има символ Au?", back: "Злато · атомен номер 79" },
+      { front: "Кой елемент е течен неметал при стайна температура?", back: "Бром · символ Br" }
+    ];
+    let flashIndex = 0, flashFlipped = false;
+    const flashcard = document.getElementById("flashcard");
+    function renderFlashcard() {
+      const card = flashcards[flashIndex];
+      flashcard.innerHTML = `
+        <span class="flashcard-inner${flashFlipped ? " is-flipped" : ""}">
+          <span class="flashcard-face flashcard-front"><span><span class="big">Познай</span><br>${card.front}<br><small>Карта ${flashIndex + 1} от ${flashcards.length}</small></span></span>
+          <span class="flashcard-face flashcard-back"><span><span class="big">Отговор</span><br>${card.back}<br><small>Карта ${flashIndex + 1} от ${flashcards.length}</small></span></span>
+        </span>`;
+      flashcard.setAttribute("aria-label", `${flashFlipped ? card.back : card.front}. Натисни, за да обърнеш картата.`);
+    }
+    function animateFlashcard(animationClass, updateCard) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        updateCard();
+        renderFlashcard();
+        return;
+      }
+      flashcard.classList.remove("flipping", "next-card");
+      void flashcard.offsetWidth;
+      flashcard.classList.add(animationClass);
+      const midpoint = animationClass === "flipping" ? 340 : 210;
+      window.setTimeout(updateCard, midpoint);
+      window.setTimeout(() => {
+        flashcard.classList.remove(animationClass);
+        renderFlashcard();
+      }, animationClass === "flipping" ? 680 : 500);
+    }
+    function flipFlashcard() {
+      animateFlashcard("flipping", () => {
+        flashFlipped = !flashFlipped;
+        const inner = flashcard.querySelector(".flashcard-inner");
+        if (inner) inner.classList.toggle("is-flipped", flashFlipped);
+      });
+    }
+    flashcard.addEventListener("click", flipFlashcard);
+    document.getElementById("flipCard").addEventListener("click", flipFlashcard);
+    document.getElementById("nextCard").addEventListener("click", () => {
+      animateFlashcard("next-card", () => {
+        flashIndex = (flashIndex + 1) % flashcards.length;
+        flashFlipped = false;
+      });
+    });
+    renderFlashcard();
+  </script>
+</body>
+</html>
